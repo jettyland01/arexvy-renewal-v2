@@ -10,14 +10,29 @@
 .btn-top img{width:20px;margin:0;transform:rotate(180deg)}
 @media (max-width:1080px){.btn-top{right:16px;bottom:84px;width:48px;height:48px}}
 
-/* ---------- 2. 병의원 찾기: 좌우 여백이 좁은 PC 화면에서는 세로 탭, 올리면 원래 카드 ---------- */
-@media (min-width:1081px) and (max-width:1799px){
-  .quick{right:0;border-radius:12px 0 0 12px}
-  .quick:not(:hover):not(:focus-visible){width:32px;padding:14px 0 16px;background:#592C82;box-shadow:0 8px 24px rgba(42,26,74,.28)}
-  .quick:not(:hover):not(:focus-visible) .quick__crown{width:18px;margin:0 auto 10px;filter:brightness(0) invert(1)}
-  .quick:not(:hover):not(:focus-visible) .quick__text{writing-mode:vertical-rl;margin:0 auto;font-size:14px;line-height:32px;letter-spacing:.02em;color:#fff}
-  .quick:not(:hover):not(:focus-visible) .quick__text span:not(:last-child),
-  .quick:not(:hover):not(:focus-visible) .quick__arrow{display:none}
+/* ---------- 2. 병의원 찾기 (PC): 스크롤을 따라다니는 보라색 탭 ----------
+   평소: 폭 60px 반투명 / 올리면: 같은 색·같은 높이로 왼쪽으로 펼쳐지며 선명해짐 */
+@media (min-width:1081px){
+  .quick{right:0;top:56%;width:60px;height:136px;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.4);border-right:0;border-radius:18px 0 0 18px;background:rgba(89,44,130,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(42,26,74,.14);transition:width .32s cubic-bezier(.3,.7,.3,1),background .25s,box-shadow .25s}
+  .quick:hover,.quick:focus-visible{width:172px;transform:translateY(var(--follow,0px));background:#592C82;box-shadow:0 12px 30px rgba(42,26,74,.32)}
+  .quick .quick__crown{position:absolute;right:17px;top:18px;width:25px;height:auto;margin:0;filter:brightness(0) invert(1)}
+  .quick .quick__text{position:static;font-size:15px;line-height:20px;letter-spacing:0;color:#fff}
+  .quick .quick__text span{position:absolute;display:block;white-space:nowrap}
+  .quick .quick__text span:nth-child(3){right:0;top:55px;width:59px;white-space:normal;word-break:keep-all;text-align:center}
+  .quick .quick__text span:nth-child(1),.quick .quick__text span:nth-child(2){right:72px;text-align:right;opacity:0;transform:translateX(10px);transition:opacity .2s,transform .3s}
+  .quick .quick__text span:nth-child(1){top:47px}
+  .quick .quick__text span:nth-child(2){top:69px}
+  .quick:hover .quick__text span,.quick:focus-visible .quick__text span{opacity:1;transform:none}
+  .quick::after{content:"";position:absolute;right:60px;top:38px;bottom:38px;width:1px;background:rgba(255,255,255,.3)}
+  .quick .quick__arrow{position:absolute;right:18px;bottom:17px;width:24px;height:auto;margin:0;filter:brightness(0) invert(1);transition:transform .25s}
+  .quick:hover .quick__arrow{transform:translateX(4px)}
+  /* 맨 위로 버튼: 탭과 같은 세로 중심선, 같은 반투명 규칙 */
+  .btn-top{right:6px;width:48px;height:48px;background:rgba(89,44,130,.74);box-shadow:0 6px 18px rgba(42,26,74,.14)}
+  .btn-top:hover,.btn-top:focus-visible{background:#592C82}
+}
+@media (min-width:1800px){
+  .quick{right:24px;border-right:1px solid rgba(255,255,255,.4);border-radius:18px}
+  .btn-top{right:30px}
 }
 
 /* ---------- 3. 외부 사이트 이동 안내창 ---------- */
@@ -35,6 +50,16 @@ dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#59
 /* ---------- 5. 메인 히어로 ---------- */
 /* 폐가 천천히 숨 쉬는 움직임. 폐·점·선·바이러스를 한 덩어리로 움직여 어긋나지 않는다 */
 .hero__visual{transform-origin:50% 22%;animation:lungBreath 4.8s ease-in-out 2.4s infinite}
+/* 수채화 번짐 등장: js/watercolor.js 가 캔버스에 그리고, 끝나면 원본 이미지로 바꾼다.
+   스크립트가 실패해도 7초 뒤에는 원본이 보인다 */
+.hero__wc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wc .hero__visual .hero__lungs{opacity:0;animation:wcSafe .01s linear 7s forwards}
+.wc.wc-done .hero__visual .hero__lungs{opacity:1;animation:none}
+@keyframes wcSafe{to{opacity:1}}
+.wc .hero__visual{animation-delay:5.2s}
+.wc .hero__marker{animation-delay:2.9s}
+.wc .hero__line path{animation-delay:3.3s}
+.wc .hero__virus{animation-delay:3.9s}
 @keyframes lungBreath{0%,100%{transform:scale(1)}45%,55%{transform:scale(1.015)}}
 .hero .hero__fn{font-size:13px;line-height:1.5;color:#6B6B6B}
 @media (min-width:1081px){.hero .hero__fn{font-size:max(13px,calc(15*var(--u)))}}
