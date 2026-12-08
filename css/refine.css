@@ -54,6 +54,9 @@ dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#59
    스크립트가 실패해도 7초 뒤에는 원본이 보인다 */
 .hero__wc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wc .hero__visual .hero__lungs{opacity:0;animation:wcSafe .01s linear 7s forwards}
+.wc.wc-run .hero__visual .hero__lungs{animation:none}
+/* 이미지가 늦게 받아져도 점·선·바이러스가 폐보다 먼저 나오지 않게 함께 시작 */
+.wc:not(.wc-run) .hero__visual,.wc:not(.wc-run) .hero__marker,.wc:not(.wc-run) .hero__line path,.wc:not(.wc-run) .hero__virus{animation-play-state:paused}
 .wc.wc-done .hero__visual .hero__lungs{opacity:1;animation:none}
 @keyframes wcSafe{to{opacity:1}}
 .wc .hero__visual{animation-delay:5.2s}

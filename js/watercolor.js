@@ -7,7 +7,7 @@
   var root = document.documentElement;
   var img = document.querySelector('.hero__lungs');
   if (!root.classList.contains('wc') || !img) return;
-  function done() { root.classList.add('wc-done'); }
+  function done() { root.classList.add('wc-run', 'wc-done'); }
 
   var W = 300, H = Math.round(W * 1146 / 959);
   function noise(seed) {
@@ -50,7 +50,7 @@
     var t0 = null;
     function soft(v) { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
     function frame(now) {
-      if (t0 === null) t0 = now;
+      if (t0 === null) { t0 = now; root.classList.add('wc-run'); }
       var p = Math.min(1, (now - t0) / DURATION);
       /* 처음엔 빠르게 번지고 마를수록 느려진다 */
       var ta = 1.16 * (1 - Math.pow(1 - Math.min(1, p / 0.7), 1.7));
