@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P8JXBY3LZ0"></script>
+  <script src="./js/ga-init.js?v=20261208a"></script>
+
+  <!-- XSS 보호 -->
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <!-- MIME 스니핑 방지 -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <!-- Referrer 정보 제한 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Permissions-Policy: 특정 브라우저 기능 차단 -->
+  <meta http-equiv="Permissions-Policy"
+    content="geolocation=(), microphone=(), camera=(), gyroscope=(), magnetometer=(), usb=(), payment=()">
+
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="아렉스비" />
+
+  <meta property="og:url" content="https://www.arexvy.kr">
+  <meta property="og:site_name" content="아렉스비 호흡기 바이러스" />
+  <meta property="og:title" content="아렉스비 호흡기 바이러스" />
+  <meta name="twitter:title" content="아렉스비 호흡기 바이러스" />
+  <meta property="og:description" content="세계 최초 RSV(호흡기 세포융합 바이러스) 백신, 아렉스비의 국내 사이트 입니다." />
+  <meta name="twitter:description" content="세계 최초 RSV(호흡기 세포융합 바이러스) 백신, 아렉스비의 국내 사이트 입니다." />
+  <meta name="description" content="세계 최초 RSV(호흡기 세포융합 바이러스) 백신, 아렉스비의 국내 사이트 입니다." />
+
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://www.arexvy.kr/images/og.png" />
+  <meta name="twitter:image" content="https://www.arexvy.kr/images/og.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preload" href="./font/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./font/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./css/normalize.min.css">
+  <link rel="stylesheet" href="./css/font.css?v=20261207m">
+  <link rel="stylesheet" href="./css/style.css?v=4">
+  <link rel="stylesheet" href="./css/gnb.css?v=20261207q">
+  <link rel="stylesheet" href="./css/refine-sub.css?v=20261208a">
+  <link rel="stylesheet" href="./css/refine.css?v=20261208a">
+
+  <title>아렉스비 호흡기 바이러스</title>
+</head>
+
+<body class="home">
+  <ul class="btn-skip">
+    <li><a class="btn-skip__target" href="#main">본문으로 바로가기</a></li>
+  </ul>
+  <header class="gnb">
+    <div class="gnb__bar">
+      <a class="gnb__logo" href="./"><img src="./images/arexvy-logo-w.svg" alt="아렉스비주 호흡기 세포융합 바이러스 백신(유전자재조합)" width="225" height="60" fetchpriority="high"></a>
+      <nav class="gnb__nav" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li class="gnb__item"><a class="gnb__link" href="./about-rsv.html">RSV란?</a></li>
+          <li class="gnb__item"><a class="gnb__link" href="./about-arexvy.html">아렉스비란?</a></li>
+          <li class="gnb__item gnb__item--sub">
+            <button class="gnb__link" type="button" aria-expanded="false" aria-haspopup="true">FAQs <svg class="gnb__chev" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="gnb__sub">
+              <li><a href="./faqs.html#rsv-faq">RSV FAQ</a></li>
+              <li><a href="./faqs.html#arexvy-faq">아렉스비 FAQ</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <button class="gnb__menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+        <img class="gnb__menu-ico" src="./images/bars.svg" alt="" width="24" height="24"><span class="gnb__menu-label">메뉴</span>
+      </button>
+    </div>
+  </header>
+  <nav class="m-nav" id="m-nav" aria-label="모바일 주요 메뉴">
+    <a href="./about-rsv.html">RSV란?</a>
+    <a href="./about-arexvy.html">아렉스비란?</a>
+    <div class="m-nav__grp">
+      <button type="button" aria-expanded="false">FAQs <svg class="gnb__chev" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="m-nav__sub"><a href="./faqs.html#rsv-faq">RSV FAQ</a><a href="./faqs.html#arexvy-faq">아렉스비 FAQ</a></div>
+    </div>
+  </nav>
+  <a class="quick appointmentUrl" href="#" aria-label="아렉스비 접종 가능한 병의원 찾기 (새 창 열림)" onclick="window.gtag&&gtag('event','사전신청_플로팅',{'event_category':'outbound','event_label':'arexvy_pre_registration','transport_type':'beacon'})" rel="noopener noreferrer">
+    <img class="quick__crown" src="./images/arexvy-crown.svg" alt="" width="44" height="48">
+    <span class="quick__text"><span>아렉스비</span> <span>접종 가능한</span> <span>병의원 찾기</span></span>
+    <img class="quick__arrow" src="./images/arrow-gra.svg" alt="" width="31" height="16">
+    <span class="text-hidden">(새 창 열림)</span>
+  </a>
+  <div class="gnb-spacer" aria-hidden="true"></div>
+
+
+  <main id="main">
+    <section>
+      <div class="container">
+        <div class="flex-column">
+          <h1 class="main-heading"><em class="teal">페이지</em>를 찾을 수 없습니다.</h1>
+          <p class="desc">
+            <a class="btn-home" href="./index.html">홈으로 돌아가기</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+    <footer>
+      <div class="footer-arexvy">
+        <div class="container">
+          <!-- <p class="footer-arexvy__text">
+            아렉스비 제품설명서 전문은 <a class="footer-arexvy__link" href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202403071aupdateTs2025-04-18%2015:38:34.879917b"
+              target="_blank" title="아렉스비 제품설명서 전문 바로가기" rel="noopener noreferrer">여기<span class="text-hidden">(새 창 열림)</span></a>를 클릭해주세요.<br>
+            GSK 제품사용 중 발생한 이상사례(부작용)는 080-901-4100 또는 koreasafetyreporting.co.kr으로 보고해 주시기 바랍니다.
+          </p>
+          <p class="footer-arexvy__text">
+            질병 및 백신에 관한 자세한 사항은 의사 선생님과 상담하시기 바랍니다. 부작용이 있을 수 있으니, ‘사용상의 주의사항’을 잘 읽고, 의사·약사와 상의하십시오.<br>
+            [광고심의필] <span class="review-code">2026-0000-000000</span>
+          </p> -->
+          <div class="footer-arexvy__gsk">
+            <img class="gsk__logo" src="./images/GSK-logo.svg" alt="GSK" width="139" height="43" loading="lazy" decoding="async">
+            <div>
+              <b class="gsk__name">(주)글락소스미스클라인</b>
+              <p class="gsk__address">
+                서울특별시 용산구 한강대로 92<br>
+                Trademarks are owned by or licensed to the GSK group of companies.<br>
+                ©[2026] GSK group of companies or its licensor.
+              </p>
+            </div>
+          </div>
+          <p class="gsk-code">PM-KR-RSA-WCNT-250021 May 2025</p>
+        </div>
+      </div>
+      <div class="footer-gsk">
+        <div class="container">
+          <div class="gsk-links">
+            <a href="https://kr.gsk.com/ko-kr/accessibility/" target="_blank" rel="noopener noreferrer">웹 접근성 도움말<span class="text-hidden">(새 창 열림)</span></a>
+            <a href="https://kr.gsk.com/ko-kr/legal-notices/" target="_blank" rel="noopener noreferrer">법적고지<span class="text-hidden">(새 창 열림)</span></a>
+            <a href="https://kr.gsk.com/ko-kr/copyright/" target="_blank" rel="noopener noreferrer">저작권<span class="text-hidden">(새 창 열림)</span></a>
+            <a href="https://kr.gsk.com/ko-kr/cookie-policy/" target="_blank" rel="noopener noreferrer">쿠키정책<span class="text-hidden">(새 창 열림)</span></a>
+            <a href="https://privacy.gsk.com/ko-kr/privacy-notice/general" target="_blank" rel="noopener noreferrer">개인정보처리방침<span class="text-hidden">(새 창 열림)</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  <button class=" btn-top" type="button" title="맨 위로">
+    <img src="./images/arrow.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
+  <span class="text-hidden">맨 위로</span></button>
+
+  <dialog class="dialog-site">
+    <h2 class="dialog__heading">GSK 소유가 아닌 타 사이트로 이동합니다.</h2>
+    <p class="dialog__desc">해당 사이트는 GSK의 소유가 아니므로,<br>GSK는 해당 사이트에서 제공되는 정보에 대한 책임이 없습니다.</p>
+    <div class="dialog__btns"><button class="dialog__cancel" type="button">취소</button><button class="dialog__go" type="button">이동하기<span class="text-hidden">(새 창 열림)</span></button></div>
+  </dialog>
+
+  <script src="./js/script.js?v=20261207" defer></script>
+  <script src="./js/renewal.js?v=20261208a" defer></script>
+  <script src="./js/refine.js?v=20261208a" defer></script>
+
+</body>
+
+</html>
