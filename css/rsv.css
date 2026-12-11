@@ -450,39 +450,35 @@
   .bento__item--6{justify-content:flex-start}
 }
 
-/* 일러스트 */
-.ill{position:relative;margin:0;border-radius:36px;overflow:hidden;background:#E4D7F4;box-shadow:0 24px 56px rgba(42,26,74,.16)}
+/* 일러스트 (2차: 밝은 톤, 본문 옆 배치) */
+.ill{position:relative;margin:0;border-radius:32px;overflow:hidden;background:#F1E9FA}
 .ill img{display:block;width:100%;height:auto}
-.ill::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
-.ill--wide{margin:56px 0 48px}
-.ill--wide img{aspect-ratio:21/8;object-fit:cover}
-.ill--mb{margin:0 0 40px}
-.split{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:64px}
-.split--rev{grid-template-columns:.8fr 1.2fr}
+.ill--side img{aspect-ratio:4/3;object-fit:cover}
+.ill--wide2 img{aspect-ratio:16/9;object-fit:cover}
+.ill--square{max-width:400px;justify-self:center;border-radius:50%}
+.ill--square img{aspect-ratio:1/1;object-fit:cover}
+.split{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:64px}
+.split--mb{margin-bottom:48px}
+.split--rev{grid-template-columns:.75fr 1.25fr}
 .split--rev .ill{order:-1}
 .split__text .lead:last-child{margin-bottom:0}
-.ill--side img{aspect-ratio:4/3;object-fit:cover}
-.ill--square{max-width:420px;justify-self:center;border-radius:50%;box-shadow:0 30px 70px rgba(42,26,74,.3)}
-.ill--square img{aspect-ratio:1/1;object-fit:cover}
-.rsv-main .intro{grid-template-columns:1fr}
-/* 예방 1번 카드: 손 씻기 일러스트 배경 */
-.bento__item--1{background:#3A1F5E url(../images/illust/prevent-wash.jpg) center/cover no-repeat}
-.bento__item--1::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,26,74,.05) 30%,rgba(42,26,74,.88) 100%)}
+/* 예방 1번 카드: 손 씻기 일러스트 */
+.bento__item--1{background:#F1E9FA url(../images/illust/v2-wash.jpg) center 30%/cover no-repeat}
+.bento__item--1::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.94) 80%)}
 .bento__item--1>*{position:relative}
-.bento__item--1 .bento__ico{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bento__item--1>.bento__no{position:absolute;color:#B9A6D6}
+.bento__item--1 .bento__ico{display:none}
+.bento__item--1 .bento__txt{color:var(--c-deep)}
+.bento__item--1 .bento__txt b{color:var(--c-purple)}
 @media (max-width:1080px){
   .split,.split--rev{grid-template-columns:1fr;gap:32px}
   .split--rev .ill{order:0}
-  .ill--square{max-width:320px}
-  .bento__item--1{min-height:320px;flex-direction:column;align-items:flex-start;justify-content:flex-end}
-  .bento__item--1 .bento__ico{margin-bottom:auto}
+  .ill--square{max-width:300px}
+  .bento__item--1{min-height:340px;flex-direction:column;align-items:flex-start;justify-content:flex-end}
 }
 @media (max-width:720px){
   .ill{border-radius:22px}
-  .ill--wide{margin:32px 0}
-  .ill--mb{margin:0 0 24px}
-  .ill--wide img{aspect-ratio:16/9}
-  .ill--square{max-width:240px;border-radius:50%}
-  .bento__item--1{min-height:280px}
+  .split--mb{margin-bottom:28px}
+  .ill--square{max-width:220px}
+  .bento__item--1{min-height:300px}
 }
-.bento__item--1>.bento__no{position:absolute}
