@@ -130,3 +130,24 @@ dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#59
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* 3. 바이러스성 ≈ 세균성 폐렴 저울 (방패 대체) */
+.fig--scale{flex-direction:column;gap:6px}
+.fig--scale .scale{width:220px;height:150px;stroke-width:2px!important;overflow:visible}
+.fig--scale .scale path,.fig--scale .scale circle,.fig--scale .scale rect{fill:none;stroke:#592C82;stroke-linecap:round;stroke-linejoin:round}
+.fig--scale .scale__pan.is-l path:last-child,.fig--scale .scale__pan.is-r path:nth-child(1){}
+.fig--scale .scale__pan.is-l g{stroke:#0DA5B3}.fig--scale .scale__pan.is-l g *{stroke:#0DA5B3}
+.fig--scale .scale__pan.is-r rect,.fig--scale .scale__pan.is-r path:last-child{stroke:#8A6BBE}
+.fig--scale .scale__pan>path:nth-child(2),.fig--scale .scale__pan.is-r>path:nth-child(2){fill:#F1EAFA}
+.fig--scale .scale__beam{transform-origin:110px 40px;transform-box:view-box}
+.fig--scale .scale__pan.is-l{transform-origin:44px 40px;transform-box:view-box}
+.fig--scale .scale__pan.is-r{transform-origin:176px 40px;transform-box:view-box}
+.point.is-in .fig--scale .scale__beam,.reveal.is-visible .fig--scale .scale__beam,.reveal.on .fig--scale .scale__beam{animation:scaleBeam 2.4s .3s cubic-bezier(.3,.6,.3,1) both}
+.point.is-in .fig--scale .scale__pan,.reveal.is-visible .fig--scale .scale__pan,.reveal.on .fig--scale .scale__pan{animation:scalePan 2.4s .3s cubic-bezier(.3,.6,.3,1) both}
+@keyframes scaleBeam{0%{transform:rotate(-12deg)}35%{transform:rotate(7deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(1deg)}100%{transform:rotate(0)}}
+@keyframes scalePan{0%{transform:rotate(12deg)}35%{transform:rotate(-7deg)}60%{transform:rotate(3deg)}80%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
+.scale__labels{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;font-weight:600;color:#3A3550;white-space:nowrap}
+.scale__labels span:first-child{color:#0B8E9A}.scale__labels span:last-child{color:#6E4FA6}
+.scale__eq{font-size:22px;color:#592C82}
+@media (prefers-reduced-motion:reduce){.fig--scale .scale__beam,.fig--scale .scale__pan{animation:none!important}}
+@media (max-width:720px){.fig--scale .scale{width:180px;height:123px}.scale__labels{font-size:13px}}
