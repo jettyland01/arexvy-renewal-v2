@@ -430,3 +430,6 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 @media (prefers-reduced-motion:reduce){.v3-rcard{opacity:1;transform:none;animation:none!important}}
 /* 피그마 줄바꿈이 영역보다 길어 한 번 더 꺾이면 그 문단은 줄바꿈을 끈다 (rsv-v3.js) */
 .br-off br.br-pc,.br-off br.br-xl{display:none!important}
+
+/* RSV란? 안내 박스: 아렉스비란 박스와 동일 */
+.rsv-main .callout__text strong:first-child{margin-top:0}
