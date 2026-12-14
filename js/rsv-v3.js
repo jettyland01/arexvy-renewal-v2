@@ -60,9 +60,24 @@
     c.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = fmt(0, +el.getAttribute('data-dec') || 0); countUp(el); });
     setTimeout(runSup, 50);
   }
+  /* 화면에 들어온 카드를 한 장씩 차례로 — 앞 카드가 시작되고 0.6초 뒤 다음 카드 */
+  var queue = [], busy = false;
+  function next() {
+    if (!queue.length) { busy = false; return; }
+    busy = true;
+    var c = queue.shift(), r = c.getBoundingClientRect();
+    c.style.opacity = ''; c.style.transform = '';
+    go(c);
+    /* 이미 지나간(화면 위쪽) 카드는 기다리지 않고 바로 다음으로 */
+    setTimeout(next, (r.bottom < 0 || r.top > innerHeight) ? 0 : 600);
+  }
+  function enqueue(c) { if (c.__q) return; c.__q = true; queue.push(c); if (!busy) next(); }
   if ('IntersectionObserver' in window && !reduce) {
+    cards.forEach(function (c) { c.style.opacity = '0'; c.style.transform = 'translateY(24px)'; c.style.transition = 'opacity .6s ease, transform .6s ease'; });
     var io = new IntersectionObserver(function (list) {
-      list.forEach(function (en) { if (en.isIntersecting) { go(en.target); io.unobserve(en.target); } });
+      list.filter(function (en) { return en.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; })
+        .forEach(function (en) { enqueue(en.target); io.unobserve(en.target); });
     }, { threshold: 0.25 });
     cards.forEach(function (c) { io.observe(c); });
   } else cards.forEach(go);
