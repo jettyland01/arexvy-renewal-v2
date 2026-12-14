@@ -151,3 +151,6 @@ dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#59
 .scale__eq{font-size:22px;color:#592C82}
 @media (prefers-reduced-motion:reduce){.fig--scale .scale__beam,.fig--scale .scale__pan{animation:none!important}}
 @media (max-width:720px){.fig--scale .scale{width:180px;height:123px}.scale__labels{font-size:13px}}
+
+/* 포인트 그림 제거(2026-12-14): 본문만 한 단으로 */
+@media (min-width:1081px){.point{grid-template-columns:minmax(0,1fr)}}
