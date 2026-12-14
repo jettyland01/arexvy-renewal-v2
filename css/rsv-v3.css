@@ -324,3 +324,13 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 .v3-rules .reveal:nth-child(2),.v3-risk .reveal:nth-child(2){transition-delay:.15s}
 .v3-rules .reveal:nth-child(3),.v3-risk .reveal:nth-child(3){transition-delay:.3s}
 .v3-rules .reveal:nth-child(4){transition-delay:.45s}.v3-rules .reveal:nth-child(5){transition-delay:.6s}.v3-rules .reveal:nth-child(6){transition-delay:.75s}
+/* FAQ: 피그마 줄바꿈은 넓은 화면(1600px+)에서만, 그 밖에는 마지막 줄에 한 단어만 남지 않게 */
+.br-xl{display:none}
+@media (min-width:1600px){.br-xl{display:inline}}
+.faq-main .qa__p,.faq-main .qa__note,.rsv-main .lead,.rsv-main .v3-rule__tx,.rsv-main .v3-note li{text-wrap:pretty;word-break:keep-all}
+/* 본문+일러스트 행: 피그마 비율(본문 1fr / 그림 고정폭, 간격 80) */
+@media (min-width:1081px){
+  .v3-split{grid-template-columns:minmax(0,1fr) var(--fw,580px);gap:80px}
+  .v3-split .ill{width:var(--fw,580px)}
+}
+.v3-soft img{-webkit-mask-image:radial-gradient(ellipse 58% 56% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 58% 56% at 50% 50%,#000 45%,transparent 100%)}
