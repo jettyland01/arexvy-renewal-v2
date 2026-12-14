@@ -35,7 +35,7 @@
 .v3-card__fn{margin:0;padding:18px 44px;background:#FAF7FD;border-top:1px solid #F0E9F8;font-size:15px;line-height:1.6;color:var(--c-sub)}
 
 /* 1 */
-.v3-intro{display:grid;grid-template-columns:1fr 484px;gap:80px;align-items:center}
+.v3-intro{display:grid;grid-template-columns:1fr 484px;gap:80px;align-items:start}
 
 /* 칩 */
 .v3-sym{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:48px}
@@ -333,7 +333,7 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 @media (min-width:1081px){.v3-split{align-items:center}.v3-split .ill{margin-right:-32px}}
 
 /* ── RSV란? KV (2026-12-14) ── */
-.v3-kv{--mx:0;--my:0;position:relative;padding:28px 12px 0}
+.v3-kv{--mx:0;--my:0;position:relative;padding:0 12px 0;margin-top:-12px;width:100%;max-width:440px;justify-self:end}
 .v3-kv__stage{position:relative;aspect-ratio:480/460;width:100%}
 .v3-kv__halo{position:absolute;left:12%;top:16%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(169,140,211,.38) 0%,rgba(13,165,179,.12) 45%,transparent 70%);filter:blur(6px)}
 .v3-kv__lungs{position:absolute;left:18.75%;top:23.9%;width:62.5%;height:auto;transform-origin:50% 30%;filter:drop-shadow(0 18px 30px rgba(89,44,130,.16))}
@@ -355,7 +355,7 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 .v3-kv__note::before{content:"";position:absolute;left:-14px;top:3px;bottom:3px;width:3px;border-radius:3px;background:linear-gradient(#0DA5B3,#592C82)}
 .v3-kv__tag{position:absolute;right:0;top:11%;margin:0}
 .v3-kv__chip{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;font-size:16px;font-weight:600;color:#5B2C8A;background:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(89,44,130,.14)}
-.v3-kv__foot{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:8px}
+.v3-kv__foot{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:-10px}
 .v3-kv__cap{margin:0;font-size:18px;line-height:1.4;color:#3A3550;text-align:right}.v3-kv__cap b{font-size:22px;color:#5B2C8A}
 .v3-kv__div{width:1px;height:64px;background:linear-gradient(transparent,#A98CD3,transparent)}
 .v3-kv__big{position:relative;margin:0;padding:.04em .1em .08em .04em;font-size:88px;line-height:1.1;font-weight:800;letter-spacing:-.01em;color:#5B2C8A;overflow:hidden}
