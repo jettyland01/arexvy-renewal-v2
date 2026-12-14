@@ -428,3 +428,5 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 @media (max-width:1080px){.v3-rgrid{grid-template-columns:repeat(2,1fr);gap:20px}.v3-rcard__fig{height:230px}.v3-rcard__tx{font-size:20px}}
 @media (max-width:720px){.v3-rgrid{gap:12px}.v3-rcard{padding:16px 14px 18px;border-radius:18px}.v3-rcard__no{left:12px;top:12px;min-width:30px;height:30px;font-size:14px;border-radius:7px}.v3-rcard__fig{height:130px;margin-bottom:12px}.v3-rcard__tx{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.v3-rcard{opacity:1;transform:none;animation:none!important}}
+/* 피그마 줄바꿈이 영역보다 길어 한 번 더 꺾이면 그 문단은 줄바꿈을 끈다 (rsv-v3.js) */
+.br-off br.br-pc,.br-off br.br-xl{display:none!important}

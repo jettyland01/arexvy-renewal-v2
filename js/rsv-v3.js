@@ -156,3 +156,23 @@
 /* 예방 수칙 카드: 화면에 들어오면 순서대로 등장 */
 (function(){var g=document.querySelector('.v3-rgrid');if(!g)return;if(!('IntersectionObserver' in window)){g.classList.add('is-in');return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){g.classList.add('is-in');io.disconnect();}});},{threshold:.15});io.observe(g);})();
+/* 피그마 줄바꿈 자동 보정: <br>을 지켰을 때 줄 수가 (br 수 + 1)을 넘으면
+   글이 영역보다 길어 어색하게 꺾인 것이므로 그 문단의 강제 줄바꿈을 끈다 */
+(function(){
+  function lh(p){var cs=getComputedStyle(p),v=parseFloat(cs.lineHeight);return isNaN(v)?parseFloat(cs.fontSize)*1.5:v;}
+  function fit(p){
+    p.classList.remove('br-off');
+    if(!p.offsetParent&&p.getClientRects().length===0) return;
+    var n=0;p.querySelectorAll('br.br-pc,br.br-xl').forEach(function(b){if(getComputedStyle(b).display!=='none')n++;});
+    if(!n) return;
+    var lines=Math.round(p.getBoundingClientRect().height/lh(p));
+    if(lines>n+1) p.classList.add('br-off');
+  }
+  function blocks(){var s=new Set();document.querySelectorAll('br.br-pc,br.br-xl').forEach(function(b){var p=b.parentElement;while(p&&getComputedStyle(p).display.indexOf('inline')===0)p=p.parentElement;if(p)s.add(p);});return Array.from(s);}
+  function all(){blocks().forEach(fit);}
+  var t;function later(){clearTimeout(t);t=setTimeout(all,120);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+  addEventListener('load',all);addEventListener('resize',later);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+  document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS')setTimeout(function(){e.target.querySelectorAll('*').forEach(function(){});blocks().filter(function(p){return e.target.contains(p);}).forEach(fit);},30);},true);
+})();
