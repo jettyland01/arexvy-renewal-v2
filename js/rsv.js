@@ -26,12 +26,12 @@
 
   /* 주소로 바로 열기
    *   faqs.html#faq-rsv-03   → 그 질문을 열고 이동
-   *   faqs.html#rsv-faq      → 그 섹션의 첫 질문을 연다
+   *   faqs.html#rsv-faq      → 그 섹션으로 이동만 (질문은 닫힌 상태)
    *   faqs.html?open=all     → 모든 질문을 펼친 상태 (시안 캡처용) */
   if (/[?&]open=all/.test(location.search)) all.forEach(function (d) { d.open = true; });
   if (location.hash) {
     var el = document.getElementById(location.hash.slice(1));
-    var t = el && (el.matches('details.qa') ? el : el.querySelector('details.qa'));
+    var t = el && el.matches('details.qa') ? el : null;
     if (t) { t.open = true; if (el === t) t.scrollIntoView({ block: 'center' }); }
   }
 })();
