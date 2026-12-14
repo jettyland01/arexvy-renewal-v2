@@ -1,0 +1,129 @@
+/* RSV란? 3차 동작 (2026-12-14)
+ * 1) 위첨자 위치: 바로 앞 글자의 윗선과 위첨자 숫자의 윗선이 맞도록, 실제 적용된 글꼴로 재서 top 을 정한다
+ * 2) [data-anim] 카드: 화면에 들어오면 .is-in → 막대·링·선이 채워지고 [data-count] 숫자가 0부터 올라간다
+ * 3) 유행 시기 차트: 범례로 계열 켜고 끄기, 마우스/터치로 주차별 값 보기
+ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. 위첨자 ---------- */
+  var ctx = document.createElement('canvas').getContext('2d');
+  var cache = {};
+  function fontOf(cs) { return cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; }
+  function ascent(font, ch) { ctx.font = font; return ctx.measureText(ch).actualBoundingBoxAscent; }
+  function alignSup() {
+    var sups = document.querySelectorAll('.rsv-main sup, .faq-main sup');
+    for (var i = 0; i < sups.length; i++) {
+      var s = sups[i], p = s.parentElement;
+      var pc = getComputedStyle(p), sc = getComputedStyle(s);
+      var key = fontOf(pc) + '|' + fontOf(sc);
+      if (!(key in cache)) {
+        var probe = /[가-힣]/.test(p.textContent) ? '가' : 'H';
+        var a = ascent(fontOf(pc), probe), b = ascent(fontOf(sc), '1');
+        cache[key] = (a && b) ? (a - b) : null;
+      }
+      if (cache[key] != null) s.style.top = (-cache[key]).toFixed(2) + 'px';
+    }
+  }
+  function runSup() { cache = {}; alignSup(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(runSup); else runSup();
+  runSup();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(runSup, 150); });
+
+  /* ---------- 2. 숫자·그래프 ---------- */
+  function fmt(v, dec) {
+    var s = v.toFixed(dec);
+    var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute('data-count')), dec = +el.getAttribute('data-dec') || 0;
+    if (reduce) { el.textContent = fmt(to, dec); return; }
+    var t0 = null, dur = 1300;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(to * e, dec);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var dec = +el.getAttribute('data-dec') || 0;
+    el.textContent = fmt(parseFloat(el.getAttribute('data-count')), dec);   // 스크립트 전에도 최종값
+  });
+  var cards = document.querySelectorAll('[data-anim]');
+  function go(c) {
+    if (c.__done) return; c.__done = true;
+    c.classList.add('is-in');
+    c.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = fmt(0, +el.getAttribute('data-dec') || 0); countUp(el); });
+    setTimeout(runSup, 50);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) { go(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.25 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else cards.forEach(go);
+
+  /* ---------- 3. 유행 시기 차트 ---------- */
+  var sea = document.querySelector('.v3-sea');
+  var dataEl = document.getElementById('v3-sea-data');
+  if (sea && dataEl) {
+    var data = JSON.parse(dataEl.textContent), keys = Object.keys(data);
+    var colors = ['#F6CF9F', '#A38ABB', '#542B7D', '#008C99'];
+    var svg = sea.querySelector('svg'), wrap = sea.querySelector('.v3-sea__wrap'), tip = sea.querySelector('.v3-sea__tip');
+    var cursor = svg.querySelector('.v3-sea__cursor');
+    var on = [true, true, true, true];
+    var VB = svg.viewBox.baseVal, L = 64, R = 16, PW = VB.width - L - R;
+
+    sea.querySelectorAll('.v3-sea__key').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-s');
+        var left = on.filter(Boolean).length;
+        if (on[i] && left === 1) return;            // 하나는 남긴다
+        on[i] = !on[i];
+        b.setAttribute('aria-pressed', on[i] ? 'true' : 'false');
+        svg.querySelector('[data-s="' + i + '"]').classList.toggle('is-off', !on[i]);
+      });
+    });
+
+    var last = -1;
+    function show(clientX) {
+      var r = svg.getBoundingClientRect();
+      var x = (clientX - r.left) / r.width * VB.width;
+      var w = Math.floor((x - L) / PW * 52);
+      if (w < 0 || w > 51) { hide(); return; }
+      wrap.classList.add('is-hover');
+      if (w !== last) {
+        last = w;
+        var cx = L + PW * (w + .5) / 52;
+        cursor.setAttribute('x1', cx); cursor.setAttribute('x2', cx);
+        svg.querySelectorAll('.v3-sea__bars').forEach(function (g) {
+          g.querySelectorAll('rect').forEach(function (rc, i) { rc.classList.toggle('is-dim', i !== w); });
+        });
+        svg.querySelectorAll('.v3-sea__line circle').forEach(function (c, i) { c.setAttribute('r', i === w ? 6.5 : 3.6); });
+        var h = '<b>' + (w + 1) + '주차</b>';
+        keys.forEach(function (k, i) {
+          if (!on[i]) return;
+          h += '<span><span><i style="background:' + colors[i] + '"></i>' + k + '</span><em>' + data[k][w].toFixed(1) + '%</em></span>';
+        });
+        tip.innerHTML = h;
+      }
+      var px = (L + PW * (w + .5) / 52) / VB.width * r.width;
+      var tw = tip.offsetWidth, ww = wrap.clientWidth;
+      var left = px + 16; if (left + tw > ww) left = px - tw - 16;
+      tip.style.transform = 'translate(' + Math.max(0, left) + 'px,' + 12 + 'px)';
+    }
+    function hide() {
+      wrap.classList.remove('is-hover'); last = -1;
+      svg.querySelectorAll('rect.is-dim').forEach(function (rc) { rc.classList.remove('is-dim'); });
+      svg.querySelectorAll('.v3-sea__line circle').forEach(function (c) { c.setAttribute('r', 3.6); });
+    }
+    svg.addEventListener('mousemove', function (e) { show(e.clientX); });
+    svg.addEventListener('mouseleave', hide);
+    svg.addEventListener('touchstart', function (e) { show(e.touches[0].clientX); }, { passive: true });
+    svg.addEventListener('touchmove', function (e) { show(e.touches[0].clientX); }, { passive: true });
+  }
+})();
