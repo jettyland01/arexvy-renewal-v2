@@ -413,3 +413,18 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
   .v3-ex .v3-ring__num{font-size:19px;letter-spacing:-.03em}.v3-ex .v3-ring__num small{font-size:11px;margin-left:1px}
   .v3-ex__d{align-items:center;gap:12px}
 }
+/* RSV 감염 예방 수칙: 큰 일러스트 카드 3×2 */
+.v3-rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0;padding:0;list-style:none;counter-reset:none}
+.v3-rcard{position:relative;display:flex;flex-direction:column;padding:32px 32px 36px;border-radius:28px;background:#fff;border:1px solid #E6DAF5;box-shadow:0 16px 40px rgba(89,44,130,.06);opacity:0;transform:translateY(40px)}
+.v3-rcard__no{position:absolute;left:28px;top:28px;z-index:1;display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;border-radius:10px;background:#5B2C8A;color:#fff;font-size:20px;font-weight:700;letter-spacing:.02em}
+.v3-rcard__fig{display:flex;align-items:center;justify-content:center;height:280px;margin:0 0 24px}
+.v3-rcard__fig img{max-width:88%;max-height:100%;width:auto;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.v3-rcard:hover .v3-rcard__fig img{transform:scale(1.04) translateY(-4px)}
+.v3-rcard__tx{margin:0;font-size:24px;line-height:1.45;font-weight:600;color:#3A3550;word-break:keep-all;text-wrap:balance}
+.v3-rcard__tx b{color:#5B2C8A}
+.v3-rgrid.is-in .v3-rcard{animation:incUp .8s cubic-bezier(.2,.7,.2,1) both}
+.v3-rgrid.is-in .v3-rcard:nth-child(1){animation-delay:.05s}.v3-rgrid.is-in .v3-rcard:nth-child(2){animation-delay:.25s}.v3-rgrid.is-in .v3-rcard:nth-child(3){animation-delay:.45s}
+.v3-rgrid.is-in .v3-rcard:nth-child(4){animation-delay:.65s}.v3-rgrid.is-in .v3-rcard:nth-child(5){animation-delay:.85s}.v3-rgrid.is-in .v3-rcard:nth-child(6){animation-delay:1.05s}
+@media (max-width:1080px){.v3-rgrid{grid-template-columns:repeat(2,1fr);gap:20px}.v3-rcard__fig{height:230px}.v3-rcard__tx{font-size:20px}}
+@media (max-width:720px){.v3-rgrid{gap:12px}.v3-rcard{padding:16px 14px 18px;border-radius:18px}.v3-rcard__no{left:12px;top:12px;min-width:30px;height:30px;font-size:14px;border-radius:7px}.v3-rcard__fig{height:130px;margin-bottom:12px}.v3-rcard__tx{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.v3-rcard{opacity:1;transform:none;animation:none!important}}

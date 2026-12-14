@@ -153,3 +153,6 @@
     kv.addEventListener('mouseleave',function(){kv.style.setProperty('--mx',0);kv.style.setProperty('--my',0);});
   }
 })();
+/* 예방 수칙 카드: 화면에 들어오면 순서대로 등장 */
+(function(){var g=document.querySelector('.v3-rgrid');if(!g)return;if(!('IntersectionObserver' in window)){g.classList.add('is-in');return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){g.classList.add('is-in');io.disconnect();}});},{threshold:.15});io.observe(g);})();
