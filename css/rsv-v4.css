@@ -20,7 +20,7 @@
 .v4-circ{display:grid;place-items:center;flex:none;width:150px;height:150px;border-radius:50%;background:linear-gradient(160deg,#F1ECFB 0%,#E6F5F6 100%)}
 .v4-circ svg{width:58%;height:58%}
 .v4-circ.is-lg{width:140px;height:140px}
-[data-anim] .v4-circ{transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s ease;transition-delay:calc(var(--i,0)*.12s + .1s)}
+[data-anim] .v4-circ{transform:translateY(14px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s ease;transition-delay:calc(var(--i,0)*.12s + .1s)}
 [data-anim].is-in .v4-circ{transform:none;opacity:1}
 .v4-stat [data-anim] .v4-circ,.v4-stat .v4-circ{transition-delay:calc(var(--i,0)*.15s + .15s)}
 
@@ -110,9 +110,10 @@
 /* 7. 폐렴 동반 막대 */
 .v4-pbar{margin-top:56px}
 .v4-pbar .v3-pbar__row--rsv .v3-pbar__bar{background:linear-gradient(90deg,#5B2C8A 0%,#8A3FD1 55%,#0DA5B3 100%)}
-.v4-pbub{position:absolute;right:-16%;top:calc(100% + 22px);z-index:3;padding:20px 32px;border-radius:40px;background:linear-gradient(90deg,#5B2C8A,#0DA5B3);color:#fff;font-size:21px;line-height:1.5;text-align:center;white-space:nowrap;box-shadow:0 12px 30px rgba(43,40,110,.25);opacity:0;transform:translateY(-10px) scale(.92);transition:opacity .5s 1.3s,transform .6s cubic-bezier(.2,1.4,.4,1) 1.3s}
+.v4-pbar .v3-pbar__plot{container-type:inline-size;--pl:150px}
+.v4-pbub{position:absolute;left:calc(var(--pl) + 100cqw * .536 + 142px);right:-8px;top:82px;z-index:3;margin:0;padding:16px 24px;border-radius:32px;background:linear-gradient(90deg,#5B2C8A,#0DA5B3);color:#fff;font-size:19px;line-height:1.5;text-align:center;box-shadow:0 12px 30px rgba(43,40,110,.22);opacity:0;transform:translateY(-8px);transition:opacity .5s 1.3s,transform .6s ease 1.3s}
 .v4-pbub b{color:#BFF6FA}
-.v4-pbub::before{content:'';position:absolute;left:46%;top:-10px;border:12px solid transparent;border-top:0;border-bottom:12px solid #3F5AA8}
+.v4-pbub::before{content:'';position:absolute;left:auto;right:calc(100cqw * .18 - 4px);top:-10px;border:12px solid transparent;border-top:0;border-bottom:12px solid #3F5AA8}
 .v4-pbar.is-in .v4-pbub{opacity:1;transform:none}
 .v4-pbar .v3-bub{display:none}
 .v4-pbub--m{display:none}
@@ -191,7 +192,8 @@
   .v4-sym__card{min-height:320px}.v4-sym__img{width:150px;height:150px}.v4-sym__card p{font-size:19px}
   .v4-stats{gap:80px}.v4-inc__num b,.v4-inc__one b{font-size:44px}.v4-inc__one span{font-size:24px}
   .v4-risk{padding:0}.v4-risk__it{gap:20px}.v4-risk__it p{font-size:24px}.v4-circ.is-lg{width:110px;height:110px}
-  .v4-pbub{right:0;font-size:18px}
+  .v4-pbar .v3-pbar__plot{--pl:110px}
+  .v4-pbub{font-size:15px;padding:10px 14px;top:76px}
   .v4-rule p{font-size:19px}
 }
 @media (max-width:991px){
@@ -214,7 +216,7 @@
   .v4-box__ttl{font-size:18px}
   .v4-box__top{gap:16px}.v4-box__top .v4-circ{width:80px;height:80px}.v4-box__top p{font-size:22px}.v4-box__top p span{font-size:15px}
   .v4-box__hr{margin:28px auto}
-  .v3-pbar__bar .v4-pbub{display:none}
+  .v3-pbar__plot .v4-pbub{display:none}
   .v4-pbub--m{position:static;display:block;margin:4px 20px 24px;white-space:normal;font-size:15px;padding:14px 18px;border-radius:20px;transition-delay:.9s}
   .v4-pbub--m::before{left:70%}
   .v4-inc__row{grid-template-columns:1fr;margin:16px 20px 0}
@@ -260,3 +262,6 @@
 .faq-main .qa.v4-pre.is-in{opacity:1;transform:none}
 .faq-main .qa__q:hover .qa__text{color:var(--c-purple)}
 @media (prefers-reduced-motion:reduce){.faq-main .qa.v4-pre{opacity:1;transform:none}}
+
+.v4-stat__num,.v4-donut__num,.v4-inc__num,.v3-pbar__val{font-variant-numeric:tabular-nums}
+.v4-stat__num [data-count]{display:inline-block;min-width:3.2ch;text-align:center}
