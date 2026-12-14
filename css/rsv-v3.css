@@ -390,3 +390,6 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 .v3-inc.is-in .v3-inc__tile:nth-child(3){animation-delay:.95s}
 @keyframes incUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.v3-inc .v3-inc__tile{opacity:1;transform:none;animation:none!important}}
+/* 전파 경로: 피그마 줄바꿈 기준 글자 크기, 이미지 크게 */
+@media (min-width:1281px){.lead--s3{font-size:24px}}
+@media (min-width:1081px){.v3-split:has(img[src*="v3-spread"]){gap:60px}}
