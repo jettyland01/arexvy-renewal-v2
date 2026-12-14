@@ -72,11 +72,11 @@
   var dataEl = document.getElementById('v3-sea-data');
   if (sea && dataEl) {
     var data = JSON.parse(dataEl.textContent), keys = Object.keys(data);
-    var colors = ['#F6CF9F', '#A38ABB', '#542B7D', '#008C99'];
+    var colors = ['#D9CCEC', '#A98CD3', '#5B2C8A', '#2BA5AE'];
     var svg = sea.querySelector('svg'), wrap = sea.querySelector('.v3-sea__wrap'), tip = sea.querySelector('.v3-sea__tip');
     var cursor = svg.querySelector('.v3-sea__cursor');
     var on = [true, true, true, true];
-    var VB = svg.viewBox.baseVal, L = 64, R = 16, PW = VB.width - L - R;
+    var VB = svg.viewBox.baseVal, L = 56, R = 12, PW = VB.width - L - R;
 
     sea.querySelectorAll('.v3-sea__key').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -103,7 +103,7 @@
         svg.querySelectorAll('.v3-sea__bars').forEach(function (g) {
           g.querySelectorAll('rect').forEach(function (rc, i) { rc.classList.toggle('is-dim', i !== w); });
         });
-        svg.querySelectorAll('.v3-sea__line circle').forEach(function (c, i) { c.setAttribute('r', i === w ? 6.5 : 3.6); });
+        svg.querySelectorAll('.v3-sea__line circle').forEach(function (c, i) { c.setAttribute('r', i === w ? 6.5 : 4); });
         var h = '<b>' + (w + 1) + '주차</b>';
         keys.forEach(function (k, i) {
           if (!on[i]) return;
@@ -119,7 +119,7 @@
     function hide() {
       wrap.classList.remove('is-hover'); last = -1;
       svg.querySelectorAll('rect.is-dim').forEach(function (rc) { rc.classList.remove('is-dim'); });
-      svg.querySelectorAll('.v3-sea__line circle').forEach(function (c) { c.setAttribute('r', 3.6); });
+      svg.querySelectorAll('.v3-sea__line circle').forEach(function (c) { c.setAttribute('r', 4); });
     }
     svg.addEventListener('mousemove', function (e) { show(e.clientX); });
     svg.addEventListener('mouseleave', hide);
