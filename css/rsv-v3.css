@@ -382,3 +382,11 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 @media (max-width:1080px){.v3-kv{max-width:484px;margin:0 auto}}
 @media (max-width:720px){.v3-kv__note{font-size:14px;left:12px}.v3-kv__note b{font-size:17px}.v3-kv__chip{font-size:13px;padding:6px 12px}.v3-kv__big{font-size:60px}.v3-kv__cap{font-size:15px}.v3-kv__cap b{font-size:18px}.v3-kv__div{height:48px}.v3-kv__foot{gap:16px}}
 @media (prefers-reduced-motion:reduce){.v3-kv *,.v3-kv *::after{animation:none!important;transition:none!important}.v3-kv[data-kv] *{opacity:1!important;transform:none!important}}
+/* 입원율 증가 타일: 왼쪽부터 하나씩 아래→위 슬라이드 인 */
+.v3-inc .v3-inc__tile{opacity:0;transform:translateY(48px)}
+.v3-inc.is-in .v3-inc__tile{animation:incUp .8s cubic-bezier(.2,.7,.2,1) both}
+.v3-inc.is-in .v3-inc__tile:nth-child(1){animation-delay:.25s}
+.v3-inc.is-in .v3-inc__tile:nth-child(2){animation-delay:.6s}
+.v3-inc.is-in .v3-inc__tile:nth-child(3){animation-delay:.95s}
+@keyframes incUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v3-inc .v3-inc__tile{opacity:1;transform:none;animation:none!important}}
