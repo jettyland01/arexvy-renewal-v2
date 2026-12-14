@@ -35,7 +35,7 @@
 .v3-card__fn{margin:0;padding:18px 44px;background:#FAF7FD;border-top:1px solid #F0E9F8;font-size:15px;line-height:1.6;color:var(--c-sub)}
 
 /* 1 */
-.v3-intro{display:grid;grid-template-columns:1fr 484px;gap:80px;align-items:start}
+.v3-intro{display:grid;grid-template-columns:1fr 484px;gap:80px;align-items:center}
 
 /* 칩 */
 .v3-sym{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:48px}
