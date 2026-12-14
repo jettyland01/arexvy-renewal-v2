@@ -142,3 +142,14 @@
     svg.addEventListener('touchmove', function (e) { show(e.touches[0].clientX); }, { passive: true });
   }
 })();
+
+/* RSV란? KV: 등장 + 마우스 패럴랙스 */
+(function(){
+  var kv=document.querySelector('.v3-kv[data-kv]'); if(!kv) return;
+  if(!('IntersectionObserver' in window)){kv.classList.add('is-in');}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){kv.classList.add('is-in');io.disconnect();}});},{threshold:.3});io.observe(kv);}
+  if(matchMedia('(hover:hover)').matches){
+    kv.addEventListener('mousemove',function(e){var r=kv.getBoundingClientRect();kv.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));kv.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3));});
+    kv.addEventListener('mouseleave',function(){kv.style.setProperty('--mx',0);kv.style.setProperty('--my',0);});
+  }
+})();
