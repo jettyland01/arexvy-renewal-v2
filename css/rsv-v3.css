@@ -347,7 +347,7 @@ a.v3-risk__card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(89,
 .v3-kv__germ .sp{fill:none;stroke-width:1.6;stroke-linecap:round}
 .v3-kv__germ.is-v .bd{fill:rgba(13,165,179,.16);stroke:#0DA5B3;stroke-width:1.6}.v3-kv__germ.is-v .sp{stroke:#0DA5B3}.v3-kv__germ.is-v circle:not(.bd){fill:#0DA5B3}
 .v3-kv__germ.is-b{width:42px}.v3-kv__germ.is-b .bd{fill:rgba(169,140,211,.22);stroke:#8A6BBE;stroke-width:1.6}.v3-kv__germ.is-b .sp{stroke:#8A6BBE}
-.v3-kv__germ.k1{left:6%;top:54%;--d:14px}.v3-kv__germ.k2{left:20%;top:86%;width:26px;--d:22px}.v3-kv__germ.k3{left:1%;top:76%;width:20px;--d:8px}
+.v3-kv__germ.k1{left:9%;top:44%;--d:14px}.v3-kv__germ.k2{left:20%;top:86%;width:26px;--d:22px}.v3-kv__germ.k3{left:1%;top:76%;width:20px;--d:8px}
 .v3-kv__germ.k4{right:3%;top:66%;--d:16px}.v3-kv__germ.k5{right:12%;top:85%;width:32px;--d:9px}
 .v3-kv__germ>svg{animation:kvFloat 6s ease-in-out infinite}.v3-kv__germ.k2>svg{animation-delay:-2s}.v3-kv__germ.k3>svg{animation-delay:-4s}.v3-kv__germ.k4>svg{animation-delay:-1s;animation-duration:7s}.v3-kv__germ.k5>svg{animation-delay:-3s;animation-duration:7s}
 .v3-kv__note{position:absolute;left:0;top:0;margin:0;font-size:18px;line-height:1.45;color:#3A3550;letter-spacing:-.02em}
