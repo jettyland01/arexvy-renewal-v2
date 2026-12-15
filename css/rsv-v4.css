@@ -321,3 +321,7 @@
 .rsv-main .v4-intro{margin-top:0}
 @media (max-width:1280px){.rsv-main .v4-s .sec__head{margin-bottom:84px}}
 @media (max-width:991px){.rsv-main .v4-s .sec__head{margin-bottom:52px}}
+
+/* 첫 섹션 상단 여백 = 아렉스비란? 페이지와 동일 */
+.rsv-main .v4-s[aria-labelledby="r1"]{padding-top:120px}
+@media (max-width:991px){.rsv-main .v4-s[aria-labelledby="r1"]{padding-top:36px}}
