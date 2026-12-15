@@ -35,3 +35,17 @@
   }, { threshold: 0.35 });
   io.observe(box);
 })();
+
+/* 증상 카드: 줄(row)별로 스크롤 등장, 카드마다 단계적으로 (카드 → 원 → 아이콘 → 라벨 → 체크) */
+(function () {
+  'use strict';
+  var grids = document.querySelectorAll('.v4-sym__grid,.v4-sym__ttl');
+  if (!grids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { grids.forEach(function (g) { g.classList.add('is-in'); }); return; }
+  document.documentElement.classList.add('v4-js');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+  grids.forEach(function (g) { io.observe(g); });
+})();

@@ -402,3 +402,22 @@
 .rsv-main .v4-pillh::after{background:linear-gradient(90deg,#CDBEE8,transparent)}
 .rsv-main .v4-pillh .pill{flex:none;padding:14px 40px;font-size:26px;box-shadow:0 10px 24px rgba(89,44,130,.18)}
 @media (max-width:991px){.rsv-main .v4-pillh{gap:14px;margin:44px 0 24px}.rsv-main .v4-pillh .pill{padding:10px 22px;font-size:18px}}
+/* FAQ 답변 줄바꿈: 단어 단위 + 마지막 줄 외톨이 방지 */
+.faq-main .qa__a p,.faq-main .qa__a li{word-break:keep-all;text-wrap:pretty}
+
+/* 증상 카드 인터랙션 재설계: 줄 단위 + 카드 내부 순차 연출 */
+.v4-js .rsv-main .v4-sym__card,.v4-js .rsv-main .v4-sym.is-in .v4-sym__card{opacity:0;transform:translateY(36px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;transition-delay:calc(var(--i)*.16s)}
+.v4-js .rsv-main .v4-sym__grid.is-in .v4-sym__card{opacity:1;transform:none}
+.v4-js .rsv-main .v4-sym__ic{transform:scale(.55);opacity:0;transition:transform .7s cubic-bezier(.3,1.35,.5,1),opacity .4s;transition-delay:calc(var(--i)*.16s + .15s)}
+.v4-js .rsv-main .v4-sym__ic img{opacity:0;transform:translateY(12px) scale(.9);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.16s + .35s)}
+.v4-js .rsv-main .v4-sym__card p{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*.16s + .45s)}
+.v4-js .rsv-main .v4-chk{transform:scale(0) rotate(-20deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*.16s + .6s)}
+.v4-js .rsv-main .v4-sym .v4-chk svg,.v4-js .rsv-main .v4-sym.is-in .v4-chk svg{stroke-dashoffset:16;transition:stroke-dashoffset .4s ease;transition-delay:calc(var(--i)*.16s + .85s)}
+.v4-js .rsv-main .v4-sym__grid.is-in .v4-sym__ic,.v4-js .rsv-main .v4-sym__grid.is-in .v4-sym__ic img,.v4-js .rsv-main .v4-sym__grid.is-in .v4-sym__card p{opacity:1;transform:none}
+.v4-js .rsv-main .v4-sym__grid.is-in .v4-chk{transform:none}
+.v4-js .rsv-main .v4-sym__grid.is-in .v4-chk svg{stroke-dashoffset:0}
+.v4-js .rsv-main .v4-sym__grid.is-in .v4-sym__card:hover{transform:translateY(-6px);transition-delay:0s}
+.rsv-main .v4-sym__card:hover .v4-sym__ic img{animation:v4nudge .6s ease}
+@keyframes v4nudge{0%,100%{transform:none}30%{transform:rotate(-6deg) scale(1.06)}60%{transform:rotate(4deg) scale(1.06)}}
+.v4-js .rsv-main .v4-sym__ttl{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.v4-js .rsv-main .v4-sym__ttl.is-in{opacity:1;transform:none}
