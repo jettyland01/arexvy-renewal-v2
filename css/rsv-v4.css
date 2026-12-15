@@ -1,11 +1,11 @@
 /* RSV란? v4 — 피그마 1214 기준 레이아웃 (2026-12-14) */
-.rsv-main .v4-s{padding:120px 0 128px;background:#fff}
+.rsv-main .v4-s{padding:200px 0 210px;background:#fff}
 .rsv-main .v4-s--lav{background:#F7F4FD}
 .rsv-main .v4-s--g{background:#F5F6FB}
 .rsv-main .v4-s--line{border-top:1px solid #E8E4F2}
-.rsv-main .v4-s--notitle{padding-top:96px}
+.rsv-main .v4-s--notitle{padding-top:160px}
 .rsv-main .v4-s .glow{display:none}
-.v4-s .sec__head{margin-bottom:48px}
+.v4-s .sec__head{margin-bottom:64px}
 .v4-s .lead,.v4-s .lead--m{font-size:26px;line-height:1.7}
 .v4-s .lead+.lead{margin-top:10px}
 .v4-leads{max-width:1460px}
@@ -186,7 +186,8 @@
 
 /* 반응형 */
 @media (max-width:1280px){
-  .rsv-main .v4-s{padding:100px 0 108px}
+  .rsv-main .v4-s{padding:160px 0 168px}
+  .rsv-main .v4-s--notitle{padding-top:128px}
   .v4-s .lead,.v4-s .lead--m{font-size:22px}
   .v4-intro__text .lead{font-size:20px}
   .v4-sym__card{min-height:320px}.v4-sym__img{width:150px;height:150px}.v4-sym__card p{font-size:19px}
@@ -197,8 +198,9 @@
   .v4-rule p{font-size:19px}
 }
 @media (max-width:991px){
-  .rsv-main .v4-s{padding:80px 0 88px}
-  .v4-s .sec__head{margin-bottom:32px}
+  .rsv-main .v4-s{padding:110px 0 116px}
+  .rsv-main .v4-s--notitle{padding-top:90px}
+  .v4-s .sec__head{margin-bottom:40px}
   .v4-s .lead,.v4-s .lead--m{font-size:18px}
   .v4-intro{min-height:0;margin-top:0;padding:40px 0}
   .v4-intro__text .lead{font-size:17px}
@@ -265,3 +267,8 @@
 
 .v4-stat__num,.v4-donut__num,.v4-inc__num,.v3-pbar__val{font-variant-numeric:tabular-nums}
 .v4-stat__num [data-count]{display:inline-block;min-width:3.2ch;text-align:center}
+
+/* FAQ 섹션 간격 */
+.faq-main>.sec{padding-top:170px;padding-bottom:180px}
+@media (max-width:1280px){.faq-main>.sec{padding-top:140px;padding-bottom:150px}}
+@media (max-width:991px){.faq-main>.sec{padding-top:100px;padding-bottom:110px}}
