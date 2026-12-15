@@ -512,3 +512,4 @@
 .rsv-main .v4-dz .v3-chips__ico svg{width:100px;height:100px}
 .rsv-main .v4-dz .v3-chips__ico svg,.rsv-main .v4-dz .v3-chips__ico svg *{stroke-width:2.4}
 @media (max-width:991px){.rsv-main .v4-dz .v3-chips{grid-template-columns:repeat(2,1fr);gap:12px}.rsv-main .v4-dz .v3-chips li{padding:22px 10px;gap:10px;font-size:15px}.rsv-main .v4-dz .v3-chips__ico{width:84px;height:84px}.rsv-main .v4-dz .v3-chips__ico svg{width:64px;height:64px}}
+.rsv-main .v4-dz>.v3-card__hd{justify-content:flex-start;margin-bottom:36px}
