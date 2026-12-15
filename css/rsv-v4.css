@@ -298,3 +298,20 @@
 @media (max-width:1600px){.v4-awc{padding:36px 22px 30px}.v4-awc__src{font-size:13px;letter-spacing:-.01em}}
 .br-lt{display:none}
 @media (max-width:1600px) and (min-width:992px){.br-lt{display:inline}}
+
+/* RSV란? 수채화 번짐 확장 (폐 그림 크기는 그대로) */
+.v4-intro::before{content:'';position:absolute;left:50%;top:50%;z-index:0;width:min(1760px,128%);height:880px;transform:translate(-50%,-50%) scale(.9);pointer-events:none;opacity:0;
+  background:
+    radial-gradient(38% 46% at 30% 40%,rgba(190,160,235,.42),transparent 70%),
+    radial-gradient(34% 42% at 70% 36%,rgba(150,215,215,.38),transparent 70%),
+    radial-gradient(40% 44% at 52% 66%,rgba(176,190,240,.34),transparent 72%),
+    radial-gradient(26% 34% at 16% 62%,rgba(200,170,240,.30),transparent 70%),
+    radial-gradient(26% 34% at 86% 64%,rgba(160,220,225,.30),transparent 70%),
+    radial-gradient(30% 30% at 50% 22%,rgba(215,195,245,.30),transparent 70%);
+  filter:blur(28px);transition:opacity 1.8s ease,transform 2.6s cubic-bezier(.2,.8,.2,1)}
+.v4-intro.is-in::before{opacity:1;transform:translate(-50%,-50%) scale(1);animation:v4wash 14s ease-in-out 2.6s infinite alternate}
+@keyframes v4wash{0%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1.06) rotate(1.5deg)}}
+.v4-intro__bg{z-index:0}
+.rsv-main .v4-s:first-of-type,.v4-intro{overflow:visible}
+@media (max-width:991px){.v4-intro::before{width:150%;height:560px;filter:blur(20px)}}
+@media (prefers-reduced-motion:reduce){.v4-intro::before{opacity:1;transform:translate(-50%,-50%);animation:none}}
