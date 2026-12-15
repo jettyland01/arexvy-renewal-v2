@@ -449,3 +449,11 @@
 .rsv-main .v3-note{font-size:16px;color:#6B6782}
 @media (max-width:991px){.rsv-main .v3-note{font-size:14px}.rsv-main .v4-inc__sub{font-size:15px}}
 @media (max-width:1760px){.v4-toc{display:none}}
+/* RSV란? 첫 화면 한눈에: 요소 간격 압축 */
+.rsv-main .v4-s[aria-labelledby="r1"]{padding-bottom:200px}
+.rsv-main .v4-s[aria-labelledby="r1"] .sec__head{margin-bottom:0}
+.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro__bg{width:min(960px,100%);margin:-150px auto -210px}
+.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro::before{top:-200px;height:820px;width:min(1600px,130%)}
+.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro{padding-bottom:44px}
+.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro__text .lead+.lead{margin-top:20px}
+@media (max-width:991px){.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro__bg{width:110%;margin:-20px -5% -50px}.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro{padding-bottom:28px}.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro::before{top:-40px;height:440px}}
