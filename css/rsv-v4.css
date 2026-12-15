@@ -457,3 +457,9 @@
 .rsv-main .v4-s[aria-labelledby="r1"] .v4-intro{padding-bottom:44px}
 .rsv-main .v4-s[aria-labelledby="r1"] .v4-intro__text .lead+.lead{margin-top:20px}
 @media (max-width:991px){.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro__bg{width:110%;margin:-20px -5% -50px}.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro{padding-bottom:28px}.rsv-main .v4-s[aria-labelledby="r1"] .v4-intro::before{top:-40px;height:440px}}
+/* 목차: 가볍게, 조금 크게, 평소 반투명 */
+.v4-toc.is-on{opacity:.55}
+.v4-toc.is-on:hover,.v4-toc.is-on:focus-within{opacity:1}
+.v4-toc a{font-size:16px;font-weight:400;padding:8px 14px}
+.v4-toc a .no{font-size:12px;font-weight:400}
+.v4-toc a.is-cur{font-weight:500}
