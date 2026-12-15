@@ -528,3 +528,5 @@
 .v4-flow--box .v4-flow__div{background:#ECE3F6}
 .rsv-main .v4-pillh .pill{background:none!important;box-shadow:none!important;padding:0 8px;border-radius:0;font-size:30px}
 @media (max-width:991px){.rsv-main .v4-pillh .pill{font-size:21px;padding:0 4px}}
+.rsv-main .v4-rule__fig{width:min(260px,100%);aspect-ratio:1}
+.rsv-main .v4-rule__fig img{width:100%;height:100%;object-fit:contain}
