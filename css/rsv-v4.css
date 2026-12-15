@@ -268,8 +268,7 @@
 .faq-main .qa__q:hover .qa__text{color:var(--c-purple)}
 @media (prefers-reduced-motion:reduce){.faq-main .qa.v4-pre{opacity:1;transform:none}}
 
-.v4-stat__num,.v4-donut__num,.v4-inc__num,.v3-pbar__val{font-variant-numeric:tabular-nums}
-.v4-stat__num [data-count]{display:inline-block;min-width:3.2ch;text-align:center}
+.v4-donut__num,.v4-inc__num,.v3-pbar__val{font-variant-numeric:tabular-nums}
 
 /* FAQ 섹션 간격 */
 .faq-main>.sec{padding-top:170px;padding-bottom:180px}
@@ -291,3 +290,8 @@
 .rsv-main .v4-inc__row small{margin-left:3px;letter-spacing:0}
 .rsv-main .v4-inc__row small sup{margin-left:2px;top:-.75em}
 .rsv-main .v4-inc__one small{margin-left:1px}
+.v4-awc{padding:36px 32px 30px}
+.v4-awc__stats{width:100%;gap:24px}
+.v4-awc__stats .v4-stat{flex:1 1 0;min-width:0;max-width:220px}
+.v4-awc__src{max-width:100%;word-break:keep-all}
+.v4-stat__num small{margin-left:2px}
