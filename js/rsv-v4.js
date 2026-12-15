@@ -49,3 +49,33 @@
   }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
   grids.forEach(function (g) { io.observe(g); });
 })();
+
+/* 페이지 내 목차: 지금 어느 섹션인지 표시 + 바로 이동 */
+(function () {
+  'use strict';
+  var main = document.querySelector('.rsv-main');
+  if (!main) return;
+  var items = [['r1','RSV란?'],['r2','감염 증상'],['r3','전파 경로'],['r4','유행 시기'],['r5','고위험군'],['r6','고령'],['r7','만성질환'],['r8','인식 필요성'],['r9','예방']];
+  var secs = items.map(function (it) { var h = document.getElementById(it[0]); return h ? h.closest('section') : null; });
+  if (secs.some(function (x) { return !x; })) return;
+  var nav = document.createElement('nav');
+  nav.className = 'v4-toc'; nav.setAttribute('aria-label', '페이지 목차');
+  nav.innerHTML = '<ol>' + items.map(function (it, i) { return '<li><a href="#' + it[0] + '" data-i="' + i + '"><span class="no">' + String(i + 1).padStart(2, '0') + '</span>' + it[1] + '</a></li>'; }).join('') + '</ol>';
+  document.body.appendChild(nav);
+  var links = nav.querySelectorAll('a');
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var top = secs[i].getBoundingClientRect().top + window.scrollY - 60;
+      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  function update() {
+    var y = window.scrollY + window.innerHeight * 0.35, cur = -1;
+    secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+    var end = secs[secs.length - 1]; var past = window.scrollY > end.offsetTop + end.offsetHeight - 200;
+    nav.classList.toggle('is-on', cur >= 0 && window.scrollY > 300 && !past);
+    links.forEach(function (a, i) { a.classList.toggle('is-cur', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+})();
