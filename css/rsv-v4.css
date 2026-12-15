@@ -477,3 +477,4 @@
 .rsv-main .v4-intro__text .lead{font-size:26px;line-height:1.7}
 @media (max-width:1280px){.rsv-main .v4-intro__text .lead{font-size:22px}}
 @media (max-width:991px){.rsv-main .v4-intro__text .lead{font-size:18px}}
+.rsv-main .v4-pillh .pill,.rsv-main .v4-pillh .pill sup{color:#BFF6FA}
