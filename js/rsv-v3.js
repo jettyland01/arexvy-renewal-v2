@@ -168,7 +168,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
     var lines=Math.round(p.getBoundingClientRect().height/lh(p));
     if(lines>n+1) p.classList.add('br-off');
   }
-  function blocks(){var s=new Set();document.querySelectorAll('br.br-pc,br.br-xl').forEach(function(b){var p=b.parentElement;while(p&&getComputedStyle(p).display.indexOf('inline')===0)p=p.parentElement;if(p)s.add(p);});return Array.from(s);}
+  function blocks(){var s=new Set();document.querySelectorAll('br.br-pc,br.br-xl').forEach(function(b){var p=b.parentElement;while(p&&getComputedStyle(p).display.indexOf('inline')===0)p=p.parentElement;if(p&&!p.closest('.v4-awc__src'))s.add(p);});return Array.from(s);}
   function all(){blocks().forEach(fit);}
   var t;function later(){clearTimeout(t);t=setTimeout(all,120);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();

@@ -295,3 +295,6 @@
 .v4-awc__stats .v4-stat{flex:1 1 0;min-width:0;max-width:220px}
 .v4-awc__src{max-width:100%;word-break:keep-all}
 .v4-stat__num small{margin-left:2px}
+@media (max-width:1600px){.v4-awc{padding:36px 22px 30px}.v4-awc__src{font-size:13px;letter-spacing:-.01em}}
+.br-lt{display:none}
+@media (max-width:1600px) and (min-width:992px){.br-lt{display:inline}}
