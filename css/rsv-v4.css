@@ -473,3 +473,7 @@
 .rsv-main .v4-leads--c .lead,.rsv-main .v4-intro__text .lead{margin-left:auto;margin-right:auto}
 .rsv-main .v4-leads--c+.v3-note{margin-left:auto;margin-right:auto}
 .rsv-main .v4-inc__row .v4-inc__fig b{color:#0E8F9C}
+/* RSV란? 본문 글자 크기 = 다른 섹션 본문과 동일 */
+.rsv-main .v4-intro__text .lead{font-size:26px;line-height:1.7}
+@media (max-width:1280px){.rsv-main .v4-intro__text .lead{font-size:22px}}
+@media (max-width:991px){.rsv-main .v4-intro__text .lead{font-size:18px}}
