@@ -469,3 +469,6 @@
 /* 전파 경로: 가운데 정렬 본문에 맞춰 각주도 가운데, 본문과 간격 */
 .rsv-main .v4-leads--c+.v3-note{margin-top:56px;text-align:center}
 @media (max-width:991px){.rsv-main .v4-leads--c+.v3-note{margin-top:32px}}
+.rsv-main .v4-leads--c{margin-left:auto;margin-right:auto}
+.rsv-main .v4-leads--c .lead,.rsv-main .v4-intro__text .lead{margin-left:auto;margin-right:auto}
+.rsv-main .v4-leads--c+.v3-note{margin-left:auto;margin-right:auto}
