@@ -463,3 +463,6 @@
 .v4-toc a{font-size:16px;font-weight:400;padding:8px 14px}
 .v4-toc a .no{font-size:12px;font-weight:400}
 .v4-toc a.is-cur{font-weight:500}
+/* 입원율: 기준 칩 박스 제거, 3칸 색 통일 */
+.rsv-main .v4-inc__sub span{padding:0;background:none;border-radius:0;margin-right:2px}
+.rsv-main .v4-inc__col--t .v4-inc__lab,.rsv-main .v4-inc__col--t b,.rsv-main .v4-inc__col--t small{color:var(--c-purple)}
