@@ -421,3 +421,10 @@
 @keyframes v4nudge{0%,100%{transform:none}30%{transform:rotate(-6deg) scale(1.06)}60%{transform:rotate(4deg) scale(1.06)}}
 .v4-js .rsv-main .v4-sym__ttl{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .v4-js .rsv-main .v4-sym__ttl.is-in{opacity:1;transform:none}
+/* 섹션·하위 블록 간격 추가 확대 */
+.rsv-main .v4-s{padding-top:240px;padding-bottom:250px}
+.rsv-main .v4-s--notitle{padding-top:180px}
+.rsv-main .v4-s[aria-labelledby="r1"]{padding-top:120px}
+.rsv-main .v4-h3--gap{margin-top:200px;padding-top:0}
+@media (max-width:1280px){.rsv-main .v4-s{padding-top:180px;padding-bottom:190px}.rsv-main .v4-s--notitle{padding-top:140px}.rsv-main .v4-h3--gap{margin-top:150px}}
+@media (max-width:991px){.rsv-main .v4-s{padding-top:120px;padding-bottom:128px}.rsv-main .v4-s--notitle{padding-top:100px}.rsv-main .v4-s[aria-labelledby="r1"]{padding-top:36px}.rsv-main .v4-h3--gap{margin-top:96px}}
