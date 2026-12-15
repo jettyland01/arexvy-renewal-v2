@@ -325,3 +325,17 @@
 /* 첫 섹션 상단 여백 = 아렉스비란? 페이지와 동일 */
 .rsv-main .v4-s[aria-labelledby="r1"]{padding-top:120px}
 @media (max-width:991px){.rsv-main .v4-s[aria-labelledby="r1"]{padding-top:36px}}
+
+/* 동반질환 칩 아이콘 확대 */
+.v4-dz .v3-chips li{padding-top:14px;padding-bottom:14px}
+.v4-dz .v3-chips__ico{width:96px;height:96px}
+.v4-dz .v3-chips__ico svg{width:62px;height:62px}
+@media (max-width:991px){.v4-dz .v3-chips__ico{width:60px;height:60px}.v4-dz .v3-chips__ico svg{width:40px;height:40px}}
+/* 입원율 증가: 화살표 낮게, 카드 하단 여백 */
+.rsv-main .v4-inc{padding-bottom:72px}
+.v4-inc__row{margin-top:28px}
+.v4-inc__col{min-height:150px}
+.v4-up{width:110px;bottom:0}
+@media (max-width:991px){.rsv-main .v4-inc{padding-bottom:40px}.v4-inc__col{min-height:120px}.v4-up{width:80px}}
+.v4-dz .v3-chips__ico svg,.v4-dz .v3-chips__ico svg *{stroke-width:2.6}
+.v4-dz .v3-chips__ico svg{width:80px;height:80px}@media (max-width:991px){.v4-dz .v3-chips__ico svg{width:50px;height:50px}}
