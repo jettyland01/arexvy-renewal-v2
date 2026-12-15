@@ -315,3 +315,9 @@
 .rsv-main .v4-s:first-of-type,.v4-intro{overflow:visible}
 @media (max-width:991px){.v4-intro::before{width:150%;height:560px;filter:blur(20px)}}
 @media (prefers-reduced-motion:reduce){.v4-intro::before{opacity:1;transform:translate(-50%,-50%);animation:none}}
+
+/* 대제목-내용 간격 확대 (2026-12-15) */
+.rsv-main .v4-s .sec__head{margin-bottom:104px}
+.rsv-main .v4-intro{margin-top:0}
+@media (max-width:1280px){.rsv-main .v4-s .sec__head{margin-bottom:84px}}
+@media (max-width:991px){.rsv-main .v4-s .sec__head{margin-bottom:52px}}
