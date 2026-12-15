@@ -349,3 +349,22 @@
 /* 원형 아이콘 내부 크기 확대 */
 .v4-circ svg{width:70%;height:70%}
 .v4-stat--s .v4-circ{width:120px;height:120px}
+
+/* RSV란? B안: 글은 위, 폐+수채화는 아래 장식 띠 (2026-12-15) */
+.rsv-main .v4-intro{display:block;min-height:0;text-align:center}
+.rsv-main .v4-intro__text{position:relative;z-index:2}
+.rsv-main .v4-intro__bg{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(900px,92%);margin:56px auto -40px;transform:translateY(24px) scale(.96);opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+.rsv-main .v4-intro.is-in .v4-intro__bg{opacity:1;transform:none;transition-delay:.6s;animation:v4breath2 9s ease-in-out 3s infinite}
+@keyframes v4breath2{0%,100%{transform:none}50%{transform:scale(1.025)}}
+.rsv-main .v4-intro::before{top:auto;bottom:-60px;height:620px;width:min(1500px,110%);transform:translate(-50%,0) scale(.9);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 75%,transparent 100%)}
+.rsv-main .v4-intro.is-in::before{transform:translate(-50%,0) scale(1);animation:v4wash2 14s ease-in-out 2.6s infinite alternate}
+@keyframes v4wash2{0%{transform:translate(-50%,0) scale(1)}100%{transform:translate(-50%,0) scale(1.05)}}
+.rsv-main .v4-s[aria-labelledby="r1"] .callout{position:relative;z-index:2;margin-top:0}
+@media (max-width:991px){.rsv-main .v4-intro__bg{width:100%;margin:32px auto -20px}.rsv-main .v4-intro::before{height:380px;bottom:-30px;width:140%}}
+@media (prefers-reduced-motion:reduce){.rsv-main .v4-intro__bg{opacity:1;transform:none;animation:none}.rsv-main .v4-intro::before{opacity:1;transform:translate(-50%,0);animation:none}}
+.rsv-main .v4-intro{display:flex;flex-direction:column;align-items:center}
+.rsv-main .v4-intro__bg{order:2;margin:24px auto -56px}
+.rsv-main .v4-intro__text{order:1}
+@media (max-width:991px){.rsv-main .v4-intro__bg{margin:16px auto -24px}}
+.rsv-main .v4-chk svg{width:28px;height:28px;stroke-width:2.8}@media (max-width:991px){.rsv-main .v4-chk svg{width:22px;height:22px}}
+.rsv-main .v4-intro::before{width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
