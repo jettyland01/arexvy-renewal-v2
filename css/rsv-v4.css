@@ -524,3 +524,5 @@
 @media (max-width:991px){.rsv-main .v4-dz{padding:28px 24px 28px}.rsv-main .v4-dz>.v3-card__hd{margin-bottom:20px}}
 .v4-flow--box{margin-top:56px}
 @media (max-width:991px){.v4-flow--box{margin-top:32px}}
+.v4-flow--box .v4-flow__res{background:#fff;border:1px solid #ECE3F6;border-radius:28px;box-shadow:0 16px 48px rgba(89,44,130,.07)}
+.v4-flow--box .v4-flow__div{background:#ECE3F6}
