@@ -513,3 +513,10 @@
 .rsv-main .v4-dz .v3-chips__ico svg,.rsv-main .v4-dz .v3-chips__ico svg *{stroke-width:2.4}
 @media (max-width:991px){.rsv-main .v4-dz .v3-chips{grid-template-columns:repeat(2,1fr);gap:12px}.rsv-main .v4-dz .v3-chips li{padding:22px 10px;gap:10px;font-size:15px}.rsv-main .v4-dz .v3-chips__ico{width:84px;height:84px}.rsv-main .v4-dz .v3-chips__ico svg{width:64px;height:64px}}
 .rsv-main .v4-dz>.v3-card__hd{justify-content:flex-start;margin-bottom:36px}
+/* flow: 화살표 짧게, 아이콘 키움 */
+.v4-flow{grid-template-columns:auto 96px 1fr;gap:22px}
+.v4-flow__ic{width:120px;height:120px}
+.v4-flow__ic.is-lg{width:150px;height:150px}
+.v4-flow__stat{gap:18px}
+@media (max-width:1280px){.v4-flow{grid-template-columns:auto 64px 1fr;gap:14px}.v4-flow__ic{width:92px;height:92px}.v4-flow__ic.is-lg{width:116px;height:116px}}
+@media (max-width:991px){.v4-flow{grid-template-columns:1fr;gap:8px}.v4-flow__ic{width:76px;height:76px}.v4-flow__ic.is-lg{width:96px;height:96px}}
