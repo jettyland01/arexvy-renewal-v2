@@ -466,3 +466,6 @@
 /* 입원율: 기준 칩 박스 제거, 3칸 색 통일 */
 .rsv-main .v4-inc__sub span{padding:0;background:none;border-radius:0;margin-right:2px}
 .rsv-main .v4-inc__col--t .v4-inc__lab,.rsv-main .v4-inc__col--t b,.rsv-main .v4-inc__col--t small{color:var(--c-purple)}
+/* 전파 경로: 가운데 정렬 본문에 맞춰 각주도 가운데, 본문과 간격 */
+.rsv-main .v4-leads--c+.v3-note{margin-top:56px;text-align:center}
+@media (max-width:991px){.rsv-main .v4-leads--c+.v3-note{margin-top:32px}}
