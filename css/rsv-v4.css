@@ -530,3 +530,9 @@
 @media (max-width:991px){.rsv-main .v4-pillh .pill{font-size:21px;padding:0 4px}}
 .rsv-main .v4-rule__fig{width:min(260px,100%);aspect-ratio:1}
 .rsv-main .v4-rule__fig img{width:100%;height:100%;object-fit:contain}
+
+/* 12-16: 폐렴 발생 빈도 차트 눈금(%)·구분선 제거, 말풍선 글자 키움 */
+.v4-pbar .v3-pbar__grid{display:none}
+.v4-pbub{font-size:22px}
+@media (max-width:1280px){.v4-pbub{font-size:17px}}
+@media (max-width:991px){.v4-pbub--m{font-size:17px}}
