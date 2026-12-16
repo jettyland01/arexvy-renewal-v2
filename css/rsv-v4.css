@@ -555,3 +555,10 @@
 /* 12-16: 가운데 띠 제목 상하 여백 줄임 */
 .rsv-main .v4-ex__hd{padding:18px 40px}
 @media (max-width:991px){.rsv-main .v4-ex__hd{padding:14px 20px}}
+/* 12-16: 섹션 제목 ↔ 본문 간격 통일(좁힘) */
+.rsv-main .v4-s .sec__head{margin-bottom:40px}
+.rsv-main .v4-route{margin-top:0}
+@media (max-width:1280px){.rsv-main .v4-s .sec__head{margin-bottom:36px}}
+@media (max-width:991px){.rsv-main .v4-s .sec__head{margin-bottom:28px}}
+@media (max-width:1280px){.rsv-main .v4-h3{font-size:28px}}
+@media (max-width:991px){.rsv-main .v4-h3{font-size:21px;margin-bottom:12px}}
