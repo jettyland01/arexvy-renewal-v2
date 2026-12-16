@@ -552,3 +552,6 @@
 /* 12-16: 폐렴 동반 비율 위 문장 2개 – PC/태블릿에서 각각 한 줄 고정(화면이 좁으면 글자만 살짝 줄어듦) */
 @media (min-width:1281px){.v4-s--notitle .v4-leads .lead{white-space:nowrap;font-size:min(26px,calc((100vw - 90px)/51))}}
 @media (min-width:992px) and (max-width:1280px){.v4-s--notitle .v4-leads .lead{white-space:nowrap;font-size:min(22px,calc((100vw - 90px)/51))}}
+/* 12-16: 가운데 띠 제목 상하 여백 줄임 */
+.rsv-main .v4-ex__hd{padding:18px 40px}
+@media (max-width:991px){.rsv-main .v4-ex__hd{padding:14px 20px}}
