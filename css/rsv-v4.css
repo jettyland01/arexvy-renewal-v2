@@ -549,3 +549,6 @@
 /* 12-16: 유행 시기 범례 '2025년' 선 아이콘의 동그라미를 선 정중앙에 */
 .v3-sea__key i.ln{flex:none;display:block}
 .v3-sea__key i.ln::after{box-sizing:border-box;width:10px;height:10px;margin:-5px 0 0 -5px}
+/* 12-16: 폐렴 동반 비율 위 문장 2개 – PC/태블릿에서 각각 한 줄 고정(화면이 좁으면 글자만 살짝 줄어듦) */
+@media (min-width:1281px){.v4-s--notitle .v4-leads .lead{white-space:nowrap;font-size:min(26px,calc((100vw - 90px)/51))}}
+@media (min-width:992px) and (max-width:1280px){.v4-s--notitle .v4-leads .lead{white-space:nowrap;font-size:min(22px,calc((100vw - 90px)/51))}}
