@@ -542,3 +542,10 @@
 .rsv-main .v4-dz>.v4-ex__hd{margin:0 -44px 36px}
 .rsv-main .v4-inc>.v4-ex__hd{margin-bottom:8px}
 @media (max-width:991px){.rsv-main .v4-dz>.v4-ex__hd{margin:0 -24px 24px}}
+/* 12-16: 가운데 띠 제목 3개(주요 동반질환·입원율 증가·질환 악화 비율) 글자 키움, 높이 동일 */
+.rsv-main .v4-ex__hd{padding:30px 40px}
+.rsv-main .v4-ex__hd h3{font-size:30px;line-height:1.45}
+@media (max-width:991px){.rsv-main .v4-ex__hd{padding:20px}.rsv-main .v4-ex__hd h3{font-size:20px}}
+/* 12-16: 유행 시기 범례 '2025년' 선 아이콘의 동그라미를 선 정중앙에 */
+.v3-sea__key i.ln{flex:none;display:block}
+.v3-sea__key i.ln::after{box-sizing:border-box;width:10px;height:10px;margin:-5px 0 0 -5px}
