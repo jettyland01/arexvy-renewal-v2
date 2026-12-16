@@ -537,3 +537,8 @@
 @media (max-width:1280px){.v4-pbub{font-size:17px}}
 @media (max-width:991px){.v4-pbub--m{font-size:17px}}
 @media (max-width:600px){.v4-route__bang{width:26%;font-size:15cqi}}
+/* 12-16: 주요 동반질환·입원율 증가 카드 제목을 '질환 악화 비율' 카드와 같은 가운데 띠 제목으로 */
+.rsv-main .v4-dz{padding-top:0}
+.rsv-main .v4-dz>.v4-ex__hd{margin:0 -44px 36px}
+.rsv-main .v4-inc>.v4-ex__hd{margin-bottom:8px}
+@media (max-width:991px){.rsv-main .v4-dz>.v4-ex__hd{margin:0 -24px 24px}}
