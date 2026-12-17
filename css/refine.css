@@ -166,3 +166,9 @@ p.warn__body{display:block}
 .v4-flow__ic img.ic5{width:64%;height:64%;object-fit:contain}
 .dose__ico{overflow:hidden}
 .dose__ico img.ic5[src*="ic-28c"]{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* 12-17 정렬 보정 */
+.qa__mark{padding-top:0;padding-bottom:.1em;line-height:1}
+.v4-flow__ic{display:grid;place-items:center}
+.v4-flow__ic img.ic5{width:100%;height:100%}
+.v3-chips__ico{background:none!important;box-shadow:none!important}
+.v3-chips__ico img.ic5{width:100%;height:100%}
