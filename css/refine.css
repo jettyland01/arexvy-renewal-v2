@@ -157,3 +157,10 @@ dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#59
 
 /* 12-17: 사용상의 주의사항을 v1·실사이트처럼 한 문단으로 */
 p.warn__body{display:block}
+/* v5 4안 아이콘 */
+.v4-circ img.ic5,.v3-chips__ico img.ic5{width:66%;height:66%;object-fit:contain}
+.v4-circ.is-lg img.ic5{width:64%;height:64%}
+.dose__ico img.ic5{width:62%;height:62%;border-radius:0;object-fit:contain}
+.vax__ico img.ic5{width:62%;height:62%;object-fit:contain}
+.v4-sym__ic img[src*="/v5/"]{width:64%;height:64%;object-fit:contain}
+.v4-flow__ic img.ic5{width:64%;height:64%;object-fit:contain}
