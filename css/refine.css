@@ -204,4 +204,4 @@ p.warn__body{display:block}
 @media (min-width:1281px){.br-pc{display:inline}}
 .br-xl{display:none}
 @media (min-width:1600px){.br-xl{display:inline}}
-.warn__body{text-align:left!important;text-justify:auto!important;word-break:keep-all!important;overflow-wrap:break-word}
+.warn__body{text-align:justify!important;text-justify:auto!important;word-break:break-all!important;overflow-wrap:anywhere!important}
