@@ -172,3 +172,12 @@ p.warn__body{display:block}
 .v4-flow__ic img.ic5{width:100%;height:100%}
 .v3-chips__ico{background:none!important;box-shadow:none!important}
 .v3-chips__ico img.ic5{width:100%;height:100%}
+/* 차트 카드 제목: 막대 제거 + 가운데 (연간 질병 부담 박스와 동일) */
+.v4-pbar>.v3-card__hd .v3-card__bar,.v4-sea>.v3-card__hd .v3-card__bar{display:none}
+.v4-pbar>.v3-card__hd,.v4-sea>.v3-card__hd{justify-content:center;text-align:center}
+.v4-pbar>.v3-card__hd h3,.v4-sea>.v3-card__hd h3{flex:none;font-size:24px;color:#2E2C52}
+@media (max-width:991px){.v4-pbar>.v3-card__hd h3,.v4-sea>.v3-card__hd h3{font-size:18px}}
+/* 유행시기 범례: 오른쪽 정렬, 검출률(%)과 같은 줄 */
+.v4-sea{position:relative}
+.v4-sea .v3-sea__legend{justify-content:flex-end}
+@media (min-width:992px){.v4-sea .v3-sea__legend{position:relative;z-index:2;margin-right:calc(44px + (100% - 88px) * .00857);margin-bottom:-54px}}
