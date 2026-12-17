@@ -189,3 +189,13 @@ p.warn__body{display:block}
 @media (max-width:991px){.rsv-main .v4-sym__ttl{font-size:22px;margin-bottom:24px}.rsv-main .v4-sym__card p{font-size:18px}}
 .v4-risk__it p span.nw{white-space:nowrap}
 @media (max-width:400px){.v4-risk__it p span.nw{white-space:normal}}
+/* 큰 박스 제목 상단 거리 통일 (폐렴 빈도·유행시기 차트 기준 ≈42px) */
+.rsv-main .v4-sym{padding-top:31.8px}
+.rsv-main .v4-box{padding-top:34.2px}
+@media (max-width:1280px){.rsv-main .v4-sym{padding-top:32.7px}}
+@media (max-width:991px){.rsv-main .v4-sym{padding-top:23.7px}.rsv-main .v4-box{padding-top:18.5px}.rsv-main .v4-awc{padding-top:20.4px}}
+@media (max-width:991px){.rsv-main .v4-sym{padding-top:19.5px}.rsv-main .v4-box{padding-top:20.7px}}
+/* 증상 카드 라벨 한 단계 더 확대 */
+.rsv-main .v4-sym__card p{font-size:28px}
+@media (max-width:1280px){.rsv-main .v4-sym__card p{font-size:25px}}
+@media (max-width:991px){.rsv-main .v4-sym__card p{font-size:19px}}
