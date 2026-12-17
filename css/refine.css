@@ -181,3 +181,9 @@ p.warn__body{display:block}
 .v4-sea{position:relative}
 .v4-sea .v3-sea__legend{justify-content:flex-end}
 @media (min-width:992px){.v4-sea .v3-sea__legend{position:relative;z-index:2;margin-right:calc(44px + (100% - 88px) * .00857);margin-bottom:-54px}}
+/* RSV 감염 증상 카드: 글씨 확대 (소제목 > 카드 라벨 계층) */
+.rsv-main .v4-sym__ttl{font-size:32px;margin-bottom:36px}
+.rsv-main .v4-sym__ttl sup{font-size:.5em}
+.rsv-main .v4-sym__card p{font-size:25px;line-height:1.4}
+@media (max-width:1280px){.rsv-main .v4-sym__ttl{font-size:29px}.rsv-main .v4-sym__card p{font-size:22px}}
+@media (max-width:991px){.rsv-main .v4-sym__ttl{font-size:22px;margin-bottom:24px}.rsv-main .v4-sym__card p{font-size:18px}}
