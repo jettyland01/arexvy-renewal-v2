@@ -44,7 +44,7 @@ dialog.dialog-site .dialog__btns button{flex:1;display:block;height:54px;margin:
 dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#592C82;color:#fff}
 
 /* ---------- 4. 등장 효과 ---------- */
-.reveal{opacity:.4;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.is-in,.no-js .reveal{opacity:1;transform:none}
 
 /* ---------- 5. 메인 히어로 ---------- */

@@ -261,7 +261,7 @@ dialog.dialog-site::backdrop{background:rgba(42,26,74,.45)}
 .dialog__desc{font-size:16px;color:var(--c-body)}
 
 /* ---------- Reveal ---------- */
-.reveal{opacity:.4;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.is-in{opacity:1;transform:none}
 .no-js .reveal{opacity:1;transform:none}
 

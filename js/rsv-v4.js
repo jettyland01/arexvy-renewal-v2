@@ -32,7 +32,7 @@
     if (!es[0].isIntersecting) return;
     io.disconnect();
     gs.forEach(function (g, i) { run(g, 250 + i * GAP); });
-  }, { threshold: 0.1, rootMargin: '0px 0px 15% 0px' });
+  }, { threshold: 0.35 });
   io.observe(box);
 })();
 
@@ -46,7 +46,7 @@
   document.documentElement.classList.add('v4-js');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { threshold: 0.05, rootMargin: '0px 0px 15% 0px' });
+  }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
   grids.forEach(function (g) { io.observe(g); });
 })();
 

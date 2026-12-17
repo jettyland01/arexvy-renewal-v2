@@ -15,6 +15,6 @@
       el.classList.add('is-in');
       setTimeout(function () { el.style.transitionDelay = ''; }, 900);
     });
-  }, { threshold: 0.05, rootMargin: '0px 0px 15% 0px' });
+  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
   list.forEach(function (d) { io.observe(d); });
 })();
