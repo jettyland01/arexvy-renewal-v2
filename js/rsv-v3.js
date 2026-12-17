@@ -69,11 +69,11 @@
     c.style.opacity = ''; c.style.transform = '';
     go(c);
     /* 이미 지나간(화면 위쪽) 카드는 기다리지 않고 바로 다음으로 */
-    setTimeout(next, (r.bottom < 0 || r.top > innerHeight) ? 0 : 600);
+    setTimeout(next, (r.bottom < 0 || r.top > innerHeight) ? 0 : 120);
   }
   function enqueue(c) { if (c.__q) return; c.__q = true; queue.push(c); if (!busy) next(); }
   if ('IntersectionObserver' in window && !reduce) {
-    cards.forEach(function (c) { c.style.opacity = '0'; c.style.transform = 'translateY(24px)'; c.style.transition = 'opacity .6s ease, transform .6s ease'; });
+    cards.forEach(function (c) { c.style.opacity = '0'; c.style.transform = 'translateY(16px)'; c.style.transition = 'opacity .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1)'; });
     var io = new IntersectionObserver(function (list) {
       list.filter(function (en) { return en.isIntersecting; })
         .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; })
