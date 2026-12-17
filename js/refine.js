@@ -31,7 +31,7 @@
   if ('IntersectionObserver' in window && !reduce.matches) {
     var io = new IntersectionObserver(function (list) {
       list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: '0px 0px 15% 0px' });
     cards.forEach(function (c) { c.classList.add('reveal'); io.observe(c); });
   }
 })();

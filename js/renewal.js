@@ -88,7 +88,7 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05, rootMargin: '0px 0px 15% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
     gauges.forEach(function (el) { io.observe(el); });
   } else {
