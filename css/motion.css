@@ -37,3 +37,9 @@
 .v4-up,.rsv-main .v4-inc__fig .v4-up{transition-delay:calc(var(--i,0)*.08s + .15s)}
 
 @media (prefers-reduced-motion:reduce){.reveal,.faq-main .qa.v4-pre,.v4-rule,.v4-js .rsv-main .v4-sym__card,.v4-js .rsv-main .v4-sym__ttl{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* 첫 화면 소개(RSV란?): 떠오르기 없이 제자리에서 부드럽게 */
+.v4-intro[data-anim]{transform:none!important;transition:opacity .6s ease!important}
+.rsv-main .v4-intro__bg{transform:none;transition:opacity .8s ease}
+.rsv-main .v4-intro.is-in .v4-intro__bg{transition-delay:0s}
+.rsv-main .v4-intro::before{transform:translate(-50%,0) scale(1);transition:opacity 1s ease}
