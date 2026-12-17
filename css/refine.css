@@ -200,3 +200,7 @@ p.warn__body{display:block}
 @media (max-width:1280px){.rsv-main .v4-sym__card p{font-size:25px}}
 @media (max-width:991px){.rsv-main .v4-sym__card p{font-size:19px}}
 .dose__ico img.ic5[src*="ic-16"]{width:78%;height:78%}
+.br-pc{display:none}
+@media (min-width:1281px){.br-pc{display:inline}}
+.br-xl{display:none}
+@media (min-width:1600px){.br-xl{display:inline}}
