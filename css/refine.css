@@ -154,3 +154,6 @@ dialog.dialog-site .dialog__btns .dialog__go{border-color:#592C82;background:#59
 
 /* 포인트 그림 제거(2026-12-14): 본문만 한 단으로 */
 @media (min-width:1081px){.point{grid-template-columns:minmax(0,1fr)}}
+
+/* 12-17: 사용상의 주의사항을 v1·실사이트처럼 한 문단으로 */
+p.warn__body{display:block}
