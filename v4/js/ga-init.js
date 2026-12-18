@@ -1,0 +1,5 @@
+/* 깃허브 시안 주소에서는 방문 통계를 보내지 않고 검색에도 노출하지 않는다. 실제 도메인에서는 그대로 동작 */
+if(/\.github\.io$/.test(location.hostname)){window['ga-disable-G-P8JXBY3LZ0']=true;var mr=document.createElement('meta');mr.name='robots';mr.content='noindex';document.head.appendChild(mr);}
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-P8JXBY3LZ0',{send_page_view:false});function getUTMParam(param){const urlParams=new URLSearchParams(window.location.search);const rawValue=urlParams.get(param);return rawValue?rawValue.replace(/[+%@=]/g,'-').toLowerCase():null;}
+window.addEventListener('load',()=>{gtag('event','page_view',{page_location:window.location.href,page_path:window.location.pathname,page_title:document.title,});gtag('event','utm_page_view',{event_category:'utm_tracking',event_label:window.location.pathname,utm_source:getUTMParam('utm_source')||'direct',utm_medium:getUTMParam('utm_medium')||'none',utm_campaign:getUTMParam('utm_campaign')||'none',utm_id:getUTMParam('utm_id')||'none',utm_term:getUTMParam('utm_term')||'none'});});

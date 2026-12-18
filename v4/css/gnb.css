@@ -1,0 +1,90 @@
+/* AREXVY 리뉴얼 GNB – 기존 페이지(RSV란?/FAQ/404) 공용. 2026-12-07 */
+:root{--c-deep:#2A1A4A;--c-purple:#592C82;--c-accent:#8A3FD1;--c-body:#555066;--c-lav:#F4EEFA;--shadow:0 16px 48px rgba(89,44,130,.08)}
+.gnb,.gnb *,.m-nav,.m-nav *,.quick,.quick *{box-sizing:border-box}
+.gnb ul{margin:0;padding:0;list-style:none}
+.gnb img,.m-nav img,.quick img{display:block;height:auto}
+.gnb-spacer{height:110px}
+@media (max-width:1080px){.gnb-spacer{height:80px}body{padding-bottom:64px}}
+.gnb{position:fixed;top:16px;left:0;right:0;z-index:100;pointer-events:none}
+.gnb__bar{pointer-events:auto;max-width:1580px;width:calc(100% - 48px);margin:0 auto;height:72px;padding:0 48px;display:flex;align-items:center;gap:56px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:100px;box-shadow:0 10px 30px rgba(89,44,130,.10);transition:box-shadow .3s}
+.gnb.is-scrolled .gnb__bar{box-shadow:0 12px 34px rgba(89,44,130,.16)}
+.gnb__logo img{width:200px;height:auto}
+.gnb__nav{display:flex;gap:8px}
+.gnb__link{position:relative;display:flex;align-items:center;gap:6px;height:48px;padding:0 28px;font-size:20px;font-weight:600;color:var(--c-purple);border-radius:100px;background:none;border:0;transition:background .2s,color .2s}
+.gnb__link:hover,.gnb__link.is-on{background:var(--c-lav);color:var(--c-deep)}
+.gnb__item{position:relative}
+.gnb__sub{position:absolute;top:calc(100% + 8px);left:0;min-width:180px;padding:10px;background:#fff;border-radius:18px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.gnb__item:hover .gnb__sub,.gnb__item.is-open .gnb__sub,.gnb__item:focus-within .gnb__sub{opacity:1;visibility:visible;transform:none}
+.gnb__sub a{display:block;padding:10px 16px;border-radius:12px;font-size:17px;font-weight:500;color:var(--c-body)}
+.gnb__sub a:hover{background:var(--c-lav);color:var(--c-purple)}
+.gnb__chev{width:14px;height:14px;transition:transform .2s}
+.gnb__item.is-open .gnb__chev{transform:rotate(180deg)}
+.gnb__menu{display:none;margin-left:auto;align-items:center;gap:6px;background:none;border:0;color:var(--c-purple);font-weight:600;font-size:15px}
+.gnb__menu span{display:block}
+.gnb__menu-ico{width:24px;height:24px}
+.m-nav{display:none}
+.quick{position:fixed;right:24px;top:52%;z-index:90;width:97px;padding:20px 8px 16px;background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(89,44,130,.16);text-align:center;transition:transform .2s}
+.quick:hover{transform:translateY(-3px)}
+.quick__crown{width:44px;margin:0 auto 8px}
+.quick__text{display:block;font-size:13px;line-height:1.35;font-weight:700;color:var(--c-purple)}
+.quick__arrow{width:31px;margin:10px auto 0}
+@media (max-width:1280px){.gnb__bar{gap:28px;padding:0 32px}.gnb__logo img{width:170px}.gnb__link{font-size:18px;padding:0 20px}}
+@media (max-width:1080px){.gnb{top:10px}.gnb__bar{height:60px;width:calc(100% - 24px);padding:0 12px 0 20px}.gnb__logo img{width:140px}.gnb__nav{display:none}.gnb__menu{display:flex}.m-nav{display:block;position:fixed;left:12px;right:12px;top:78px;z-index:99;padding:12px;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(89,44,130,.18);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}.m-nav.is-open{opacity:1;visibility:visible;transform:none}.m-nav a,.m-nav button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:16px 18px;border:0;background:none;border-radius:14px;font-size:18px;font-weight:600;color:var(--c-purple);text-align:left}.m-nav a:hover,.m-nav button:hover{background:var(--c-lav)}.m-nav__sub{display:none;padding:0 0 6px 14px}.m-nav__sub a{font-size:16px;font-weight:500;color:var(--c-body);padding:12px 18px}.m-nav__grp.is-open .m-nav__sub{display:block}.m-nav__grp.is-open svg{transform:rotate(180deg)}.quick{top:auto;bottom:0;right:0;left:0;width:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(89,44,130,.14)}.quick:hover{transform:none}.quick__crown{width:28px;margin:0}.quick__text{font-size:16px}.quick__text br{display:none}.quick__arrow{margin:0;width:26px}}
+.gnb__list{display:flex;gap:8px}
+/* ===== 2026-12-07 Figma 동기화: 보라색 헤더 바 + 병의원 찾기 버튼 (renewal.css 와 같은 값) ===== */
+.gnb,.m-nav,.quick{font-family:'Gmarket Sans','Paperlogy','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:0}
+.gnb{top:0}
+.gnb__bar{width:100%;max-width:none;margin:0;border-radius:0;background:#592C82;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gnb.is-scrolled .gnb__bar{box-shadow:0 6px 20px rgba(42,26,74,.22)}
+.gnb__link{color:#fff;font-weight:700}
+.gnb__link:hover,.gnb__link.is-on{background:rgba(255,255,255,.14);color:#fff}
+.gnb__menu{color:#fff}
+.gnb__menu-ico{filter:brightness(0) invert(1)}
+@media (min-width:1081px){
+  .gnb-spacer{height:108px}
+  .gnb__bar{height:108px;gap:32px;padding:0 max(32px,calc((100% - 1539px)/2))}
+  .gnb__nav,.gnb__list{gap:10px}
+  .quick{width:97px;padding:16px 8px;border-radius:8px;background:linear-gradient(180deg,#fff 50%,#EFE5F6 100%);box-shadow:0 0 16px rgba(0,0,0,.25)}
+  .quick__crown{width:41px;margin:0 auto 7px}
+  .quick__text{font-size:13px;line-height:18px;color:#592C82}
+  .quick__text span{display:block;white-space:nowrap}
+  .quick__arrow{margin:8px auto 0}
+}
+@media (min-width:1281px){
+  .gnb__link{justify-content:center;min-width:146px;padding:0 12px;font-size:22px;line-height:25px}
+  .gnb__chev{width:20px;height:20px}
+  .gnb__logo img{width:225px}
+}
+@media (max-width:1080px){
+  .gnb-spacer{height:64px}
+  .gnb__bar{height:64px;padding:0 16px 0 20px}
+  .m-nav{top:72px}
+}
+
+/* FAQs 드롭다운: 헤더 바 아래에 바로 붙는 보라색 패널 (2026-12-07) */
+.gnb__sub{left:50%;width:184px;min-width:0;margin-left:-92px;padding:8px;background:#4A2370;border-radius:0 0 14px 14px;box-shadow:0 14px 28px rgba(42,26,74,.28)}
+.gnb__sub a{padding:12px 16px;border-radius:8px;font-size:17px;font-weight:500;color:#fff;text-align:center}
+.gnb__sub a:hover,.gnb__sub a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+@media (min-width:1081px){
+  .gnb__sub{top:calc(100% + 30px)}
+  .gnb__item--sub::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px}
+}
+
+/* 병의원 찾기 버튼: 조금 더 아래에 두고, 스크롤을 한 박자 늦게 따라오게 함 (js/renewal.js followQuick) */
+@media (min-width:1081px){
+  .quick{top:62%;transform:translateY(var(--follow,0px));transition:box-shadow .2s;will-change:transform}
+  .quick:hover{transform:translateY(calc(var(--follow,0px) - 3px))}
+}
+
+/* Gmarket Sans 세로 중앙 보정 (renewal.css 와 동일) */
+.gnb__link{padding-top:.16em}
+
+/* 드롭다운을 FAQs 메뉴 정중앙 아래에 맞춤 (.gnb ul{margin:0} 보다 우선하도록 선택자 강화) */
+.gnb .gnb__sub{left:50%;margin-left:-92px}
+.gnb .gnb__sub a{line-height:1.4}
+
+/* 푸터와 레퍼런스는 Pretendard (renewal.css 와 동일) */
+footer,.references{font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+
+/* 헤더 메뉴 선택 표시: 알약형 대신 12px 라운드 */
+.gnb__link{border-radius:12px}

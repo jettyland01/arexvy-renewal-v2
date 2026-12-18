@@ -1,0 +1,7 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@font-face{font-family:'Paperlogy';src:url('../font/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Paperlogy';src:url('../font/Paperlogy-5Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Paperlogy';src:url('../font/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:'Paperlogy';src:url('../font/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Paperlogy';src:url('../font/Paperlogy-9Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+
+/* Gmarket Sans: 공식 TTF(2026-12-17 제공)를 힌팅 제거·gasp 스무딩·KS X 1001 2,350자+사이트 사용 글자로 서브셋한 자체 호스팅 woff. 설치된 로컬 폰트는 쓰지 않음(윈도우에서 계단 현상) */
+@font-face{font-family:'Gmarket Sans';src:url('../font/GmarketSansLight.woff?v=1') format('woff');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Gmarket Sans';src:url('../font/GmarketSansMedium.woff?v=1') format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Gmarket Sans';src:url('../font/GmarketSansBold.woff?v=1') format('woff');font-weight:700;font-style:normal;font-display:swap}
